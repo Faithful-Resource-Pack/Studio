@@ -16,8 +16,13 @@
 					</v-tab-item>
 					<v-tab-item>
 						<!-- 120px textarea + 18px word count text -->
-						<!-- eslint-disable-next-line vue/no-v-html -->
-						<div class="my-4 mx-3" style="min-height: 138px" v-html="rendered"></div>
+						<div class="my-4 mx-3" style="min-height: 138px">
+							<!-- eslint-disable-next-line vue/no-v-html -->
+							<span v-if="text" v-html="rendered" />
+							<i v-else class="text--secondary">
+								{{ $root.lang().global.tabbed_text_field.empty }}
+							</i>
+						</div>
 					</v-tab-item>
 				</v-tabs-items>
 			</div>
@@ -62,7 +67,6 @@ export default {
 	},
 	computed: {
 		rendered() {
-			if (!this.text) return this.$root.lang().global.tabbed_text_field.empty;
 			switch (this.type) {
 				case "html":
 					return DOMPurify.sanitize(this.text);

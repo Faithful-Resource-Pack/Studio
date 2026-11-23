@@ -71,9 +71,7 @@ export default defineStore("auth", {
 				app.showSnackbar(err, "error");
 
 				// fix invalid auth bricking the app, you can try again as logged out
-				discordToken.$reset();
 				app.loginResolved = true;
-				this.$reset();
 			});
 
 			// https://stackoverflow.com/a/41061471/20327257
