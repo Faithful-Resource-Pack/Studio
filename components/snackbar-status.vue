@@ -193,9 +193,16 @@ export default {
 		},
 		timeout() {
 			if (this.snackbar.timeout) return this.snackbar.timeout;
-
-			// errors might need to be copied so should be shown for longer
-			return this.snackbar.type === "error" ? 5000 : 2500;
+			switch (this.snackbar.type) {
+				// errors need to be manually dismissed with the X
+				case "error":
+					return -1;
+				// success messages are pretty unimportant and can disappear more quickly
+				case "success":
+					return 2500;
+			}
+			// enough time to get a good look at it, already established it's not a critical error
+			return 5000;
 		},
 		icon() {
 			if (this.snackbar.icon) return this.snackbar.icon;
