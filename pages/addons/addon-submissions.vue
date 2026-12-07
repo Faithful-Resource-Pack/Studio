@@ -161,7 +161,7 @@ export default {
 			return `${this.$root.apiURL}/addons/${addon.id}/header?discord=${this.$root.user.access_token}&t=${this.timestamp}`;
 		},
 		addonDate(date) {
-			if (!date) return this.$root.lang().review.addon.titles.unknown_date;
+			if (!date) return this.$root.lang().review.addon.titles.unknown_update;
 			const formatted = this.$root.formatDate(date);
 			return this.$root.lang().review.addon.titles.last_updated.replace("%s", formatted);
 		},

@@ -27,7 +27,17 @@
 				</v-btn>
 			</v-list-item-action>
 		</v-card-title>
-		<v-card-subtitle class="text--secondary">{{ date }}</v-card-subtitle>
+		<v-card-subtitle class="d-flex ga-2 mt-n2">
+			<v-chip
+				v-for="pack in addonPacks"
+				:key="pack.id"
+				small
+				:color="`${pack.color}3D`"
+				:text-color="pack.color"
+			>
+				{{ pack.name }}
+			</v-chip>
+		</v-card-subtitle>
 		<v-card-text>
 			<v-row>
 				<v-col cols="12" sm="8">
@@ -43,7 +53,7 @@
 					<h2 class="uppercase text--primary">
 						{{ $root.lang().review.addon.titles.compatibility }}
 					</h2>
-					<div class="text--secondary mb-4">
+					<div class="text--secondary mt-2 mb-4">
 						<div>
 							<v-icon small>{{ checked(addon.options.tags.includes("Java")) }}</v-icon>
 							Java Edition
@@ -89,6 +99,18 @@
 							</v-list-item-content>
 						</v-list-item>
 					</v-list>
+
+					<h2 class="uppercase text--primary mt-4">{{ $root.lang().addons.titles.details }}</h2>
+					<div class="text--secondary mt-2 mb-4">
+						<p class="d-flex align-center my-0">
+							<v-icon left small class="text--secondary">mdi-calendar</v-icon>
+							{{ created }}
+						</p>
+						<p class="d-flex align-center my-0">
+							<v-icon left small class="text--secondary">mdi-update</v-icon>
+							{{ lastUpdated }}
+						</p>
+					</div>
 				</v-col>
 			</v-row>
 
@@ -167,6 +189,11 @@ export default {
 			required: false,
 			default: () => [],
 		},
+		packs: {
+			type: Array,
+			required: false,
+			default: () => [],
+		},
 	},
 	data() {
 		return {
@@ -196,8 +223,13 @@ export default {
 		downloads() {
 			return this.files.filter((f) => f.use === "download");
 		},
-		date() {
-			if (!this.addon.last_updated) return this.$root.lang().review.addon.titles.unknown_date;
+		created() {
+			if (!this.addon.created) return this.$root.lang().review.addon.titles.unknown_creation;
+			const formatted = this.$root.formatDate(this.addon.created);
+			return this.$root.lang().review.addon.titles.created.replace("%s", formatted);
+		},
+		lastUpdated() {
+			if (!this.addon.last_updated) return this.$root.lang().review.addon.titles.unknown_update;
 			const formatted = this.$root.formatDate(this.addon.last_updated);
 			return this.$root.lang().review.addon.titles.last_updated.replace("%s", formatted);
 		},
@@ -211,6 +243,9 @@ export default {
 		},
 		addonAuthors() {
 			return this.addon.authors.map((id) => this.authors.find((c) => c.id === id)) || [];
+		},
+		addonPacks() {
+			return this.packs.filter((p) => this.addon.options.packs.includes(p.id));
 		},
 	},
 };

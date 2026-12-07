@@ -483,7 +483,7 @@ export default {
 		addon: {
 			titles: {
 				last_updated: "Naposledy aktualizován %s",
-				unknown_date: "Poslední aktualizace tohoto add-onu neznámá",
+				unknown_update: "Poslední aktualizace tohoto add-onu neznámá",
 				compatibility: "Kompatibilita",
 				author_singular: "Autor",
 				author_plural: "Autoři",

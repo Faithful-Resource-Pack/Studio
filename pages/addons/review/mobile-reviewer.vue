@@ -23,6 +23,7 @@
 					:addon="addon"
 					:files="files"
 					:authors="authors"
+					:packs="packs"
 					@delete="$emit('review', addon.id, 'deleted')"
 				/>
 				<v-divider class="my-4" />
@@ -63,6 +64,11 @@ export default {
 		authors: {
 			type: Array,
 			required: true,
+		},
+		packs: {
+			type: Array,
+			required: false,
+			default: () => [],
 		},
 		status: {
 			type: String,

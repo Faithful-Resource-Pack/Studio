@@ -451,7 +451,7 @@ export default {
 		addon: {
 			titles: {
 				last_updated: "Zuletzt aktualisiert %s",
-				unknown_date: "Letzte Add-on-Aktualisierung unbekannt",
+				unknown_update: "Letzte Add-on-Aktualisierung unbekannt",
 				author_singular: "Autor",
 				author_plural: "Autoren",
 				description: "Beschreibung",

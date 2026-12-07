@@ -46,6 +46,7 @@
 					:addon="selectedAddon"
 					:status="status"
 					:authors="authors"
+					:packs="packs"
 					@review="changeStatus"
 				/>
 			</div>
@@ -55,6 +56,7 @@
 				:items="selectedListItems"
 				:status="status"
 				:authors="authors"
+				:packs="packs"
 				@review="changeStatus"
 			/>
 		</div>
@@ -135,7 +137,7 @@ export default {
 			},
 			loading: true,
 			authors: [],
-			packs: {},
+			packs: [],
 			reasonModalOpen: false,
 			reasonModalId: {},
 			reasonType: "denied",
@@ -206,7 +208,7 @@ export default {
 			});
 		},
 		getPacks() {
-			axios.get(`${this.$root.apiURL}/packs/raw`).then((res) => {
+			axios.get(`${this.$root.apiURL}/packs/search?tag=addons`).then((res) => {
 				this.packs = res.data;
 			});
 		},
@@ -237,7 +239,9 @@ export default {
 					items: addons.map((a) => ({
 						key: String(a.id),
 						primary: a.name,
-						secondary: a.options.packs.map((p) => this.packs[p]?.name || p).join(", "),
+						secondary: a.last_updated
+							? this.$root.formatDate(a.last_updated)
+							: this.$root.lang().review.addon.titles.unknown_update,
 					})),
 				}))
 				.reduce((acc, cur) => {
