@@ -54,16 +54,16 @@
 						{{ $root.lang().review.addon.titles.compatibility }}
 					</h2>
 					<div class="text--secondary mt-2 mb-4">
-						<div>
-							<v-icon small>{{ checked(addon.options.tags.includes("Java")) }}</v-icon>
+						<div class="d-flex align-center">
+							<v-icon left small>{{ checked(addon.options.tags.includes("Java")) }}</v-icon>
 							Java Edition
 						</div>
-						<div>
-							<v-icon small>{{ checked(addon.options.tags.includes("Bedrock")) }}</v-icon>
+						<div class="d-flex align-center">
+							<v-icon left small>{{ checked(addon.options.tags.includes("Bedrock")) }}</v-icon>
 							Bedrock Edition
 						</div>
-						<div>
-							<v-icon small>{{ checked(addon.options.optifine) }}</v-icon>
+						<div class="d-flex align-center">
+							<v-icon left small>{{ checked(addon.options.optifine) }}</v-icon>
 							{{ $root.lang().review.addon.labels.optifine }}
 						</div>
 					</div>
@@ -102,14 +102,14 @@
 
 					<h2 class="uppercase text--primary mt-4">{{ $root.lang().addons.titles.details }}</h2>
 					<div class="text--secondary mt-2 mb-4">
-						<p class="d-flex align-center my-0">
-							<v-icon left small class="text--secondary">mdi-calendar</v-icon>
+						<div class="d-flex align-center">
+							<v-icon left small>mdi-calendar</v-icon>
 							{{ created }}
-						</p>
-						<p class="d-flex align-center my-0">
-							<v-icon left small class="text--secondary">mdi-update</v-icon>
+						</div>
+						<div class="d-flex align-center">
+							<v-icon left small>mdi-update</v-icon>
 							{{ lastUpdated }}
-						</p>
+						</div>
 					</div>
 				</v-col>
 			</v-row>
