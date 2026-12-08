@@ -87,7 +87,8 @@
 		</v-row>
 		<v-row>
 			<v-col>
-				<v-btn block color="secondary" @click="addSingleItem">
+				<!-- deprecated, only used for old forms -->
+				<v-btn block color="secondary" disabled @click="addSingleItem">
 					<v-icon left>mdi-plus</v-icon>
 					{{ $root.lang().posts.download.add_single_item }}
 				</v-btn>
