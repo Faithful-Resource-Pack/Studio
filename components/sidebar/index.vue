@@ -109,7 +109,8 @@ export default {
 
 			// if we're coming from a later tab then use the last tab of the new category
 			const subtabIdx = pos >= 0 ? pos : nextTabs.length + pos;
-			this.$router.push({ path: nextTabs[subtabIdx].routes[0].path });
+			const route = nextTabs[subtabIdx].routes[0];
+			this.$router.push({ path: route.cleanPath || route.path });
 		},
 		updateTab(delta) {
 			// there's probably a more eloquent way to write this but whatever it gets the job done
@@ -133,7 +134,8 @@ export default {
 			if (subtabIdx < 0 || subtabIdx >= category.subtabs.length)
 				return this.updateCategory(delta, delta > 0 ? 0 : -1);
 
-			this.$router.push({ path: category.subtabs[subtabIdx].routes[0].path });
+			const route = category.subtabs[subtabIdx].routes[0];
+			this.$router.push({ path: route.cleanPath || route.path });
 		},
 	},
 	mounted() {
