@@ -1,82 +1,96 @@
 <template>
 	<v-container class="flex-grow-1">
-		<v-row no-gutters class="my-2 py-0" align="center">
-			<v-col cols="12" sm="6">
-				<h1 class="text-h4 d-flex flex-row align-center my-2">
-					{{ $root.lang().addons.titles.submissions }}
-					<v-progress-circular v-if="loading" indeterminate class="ml-5" />
-					<template v-else-if="addons.length">({{ addons.length }})</template>
-				</h1>
-			</v-col>
-			<v-col cols="12" sm="6">
-				<v-btn block class="my-2" color="secondary" to="/addons/new">
-					<v-icon left>mdi-plus</v-icon>
-					{{ $root.lang().addons.titles.submit }}
-				</v-btn>
-			</v-col>
-		</v-row>
+		<h1 class="text-h4 py-4">
+			{{ $root.lang().addons.titles.submissions }}
+			<v-progress-circular v-if="loading" indeterminate class="ml-2" />
+		</h1>
 
 		<ascii-error
 			v-if="!loading && !addons.length"
 			:subtitle="error || $root.lang().addons.general.no_submissions"
 			:errorCode="errorCode"
 		/>
-		<card-grid v-else :items="addons" :loading="loading">
-			<template #default="addon">
-				<!-- handles loading/error states automatically -->
-				<emitting-image
-					:src="addonHeader(addon)"
-					:aspect-ratio="16 / 9"
-					:alt="$root.lang().addons.images.header.labels.normal"
-				/>
-				<v-card-title class="d-block" style="word-break: break-word">
-					{{ addon.name }}
-					<v-btn
-						v-if="addon.approval.status === 'approved'"
-						right
-						color="blue"
-						:href="`https://faithfulpack.net/addons/${addon.slug}`"
-						target="_blank"
-						rel="noopener noreferrer"
-						:title="$root.lang().addons.general.go_to_addon"
-						icon
-						small
-					>
-						<v-icon small>mdi-open-in-new</v-icon>
-					</v-btn>
-				</v-card-title>
-				<v-card-subtitle>
-					{{ addonDate(addon.last_updated) }}
-				</v-card-subtitle>
-				<v-card-text class="d-flex align-start flex-grow-1">
-					<v-icon small :color="colors[addon.approval.status]">
-						{{ icons[addon.approval.status] }}
-					</v-icon>
-					<!-- by default it grows to the full container -->
-					<v-list-item dense style="flex: unset; min-height: 0" class="px-2">
-						<v-list-item-content class="py-0">
-							<v-list-item-title>
-								{{ addonStatus(addon).replace("%s", addonReviewer(addon)) }}
-							</v-list-item-title>
-							<v-list-item-subtitle
-								v-if="addon.approval.status !== 'approved'"
-								class="text-pre-line"
-							>
-								{{ addon.approval.reason }}
-							</v-list-item-subtitle>
-						</v-list-item-content>
-					</v-list-item>
-				</v-card-text>
-				<v-card-actions class="justify-end">
-					<v-btn text :to="`/addons/edit/${addon.id}`">
-						{{ $root.lang().global.btn.edit }}
-					</v-btn>
-					<v-btn color="red" text @click="openRemoveModal(addon)">
-						{{ $root.lang().global.btn.delete }}
-					</v-btn>
-				</v-card-actions>
-			</template>
-		</card-grid>
+		<template v-else>
+			<h2 class="text-h5 my-2">{{ $root.lang().database.search }}</h2>
+			<search-box
+				v-model="search"
+				class="my-2"
+				:placeholder="$root.lang().addons.submissions.search_addon"
+			/>
+
+			<v-btn block class="my-6" color="secondary" to="/addons/new">
+				<v-icon left>mdi-plus</v-icon>
+				{{ $root.lang().addons.titles.submit }}
+			</v-btn>
+
+			<h2 class="text-h5 my-2">
+				{{ $root.lang().addons.submissions.addon_results }}
+				<template v-if="!loading">({{ shownAddons.length }})</template>
+			</h2>
+
+			<card-grid v-if="loading || shownAddons.length" :items="shownAddons" :loading="loading">
+				<template #default="addon">
+					<!-- handles loading/error states automatically -->
+					<emitting-image
+						:src="addonHeader(addon)"
+						:aspect-ratio="16 / 9"
+						:alt="$root.lang().addons.images.header.labels.normal"
+					/>
+					<v-card-title class="d-block" style="word-break: break-word">
+						{{ addon.name }}
+						<v-btn
+							v-if="addon.approval.status === 'approved'"
+							right
+							color="blue"
+							:href="`https://faithfulpack.net/addons/${addon.slug}`"
+							target="_blank"
+							rel="noopener noreferrer"
+							:title="$root.lang().addons.general.go_to_addon"
+							icon
+							small
+						>
+							<v-icon small>mdi-open-in-new</v-icon>
+						</v-btn>
+					</v-card-title>
+					<v-card-subtitle>
+						{{ addonDate(addon.last_updated) }}
+					</v-card-subtitle>
+					<v-card-text class="d-flex align-start flex-grow-1">
+						<v-icon small :color="colors[addon.approval.status]">
+							{{ icons[addon.approval.status] }}
+						</v-icon>
+						<!-- by default it grows to the full container -->
+						<v-list-item dense style="flex: unset; min-height: 0" class="px-2">
+							<v-list-item-content class="py-0">
+								<v-list-item-title>
+									{{ addonStatus(addon).replace("%s", addonReviewer(addon)) }}
+								</v-list-item-title>
+								<v-list-item-subtitle
+									v-if="addon.approval.status !== 'approved'"
+									class="text-pre-line"
+								>
+									{{ addon.approval.reason }}
+								</v-list-item-subtitle>
+							</v-list-item-content>
+						</v-list-item>
+					</v-card-text>
+					<v-card-actions class="justify-end">
+						<v-btn text :to="`/addons/edit/${addon.id}`">
+							{{ $root.lang().global.btn.edit }}
+						</v-btn>
+						<v-btn color="red" text @click="openRemoveModal(addon)">
+							{{ $root.lang().global.btn.delete }}
+						</v-btn>
+					</v-card-actions>
+				</template>
+			</card-grid>
+			<v-card v-else class="main-container pa-2 text-center">
+				<div class="text-h6 my-2">
+					<v-icon left>mdi-alert-circle-outline</v-icon>
+					{{ error || $root.lang().global.no_results }}
+				</div>
+			</v-card>
+		</template>
 
 		<addon-remove-confirm
 			v-model="remove.open"
@@ -91,14 +105,16 @@ import axios from "axios";
 
 import CardGrid from "@layouts/card-grid.vue";
 import AsciiError from "@components/ascii-error.vue";
-import AddonRemoveConfirm from "./addon-remove-confirm.vue";
+import SearchBox from "@components/search-box.vue";
 import EmittingImage from "@components/emitting-image.vue";
+import AddonRemoveConfirm from "./addon-remove-confirm.vue";
 
 export default {
 	name: "addon-submissions",
 	components: {
 		AsciiError,
 		CardGrid,
+		SearchBox,
 		EmittingImage,
 		AddonRemoveConfirm,
 	},
@@ -106,6 +122,7 @@ export default {
 		return {
 			addons: [],
 			authors: [],
+			search: null,
 			remove: {
 				open: false,
 				data: {},
@@ -186,6 +203,13 @@ export default {
 			const author = this.authors.find((c) => c.id === addon.approval.author);
 			if (author.username) return author.username;
 			return `${this.$root.lang().database.anonymous} (${addon.approval.author})`;
+		},
+	},
+	computed: {
+		shownAddons() {
+			return this.search
+				? this.addons.filter((a) => a.name.toLowerCase().includes(this.search.toLowerCase()))
+				: this.addons;
 		},
 	},
 	mounted() {

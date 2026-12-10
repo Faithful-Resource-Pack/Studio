@@ -8,7 +8,7 @@ import AddonSubmissionsPage from "../pages/addons/addon-submissions.vue";
 import NewAddonPage from "../pages/addons/new-addon-form.vue";
 import EditAddonPage from "../pages/addons/edit-addon-form.vue";
 import ReviewAddonsPage from "../pages/addons/review/index.vue";
-import PostListPage from "../pages/posts/post-grid.vue";
+import PostListPage from "../pages/posts/post-list.vue";
 import EditPostPage from "../pages/posts/edit-post.vue";
 import NewPostPage from "../pages/posts/new-post.vue";
 import ContributionPage from "../pages/contributions/index.vue";

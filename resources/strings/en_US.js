@@ -458,6 +458,10 @@ export default {
 			bounds: "Update reason must be between %s and %s characters long",
 			required: "An update reason is required",
 		},
+		submissions: {
+			addon_results: "Add-on results",
+			search_addon: "Search add-on name",
+		},
 	},
 	review: {
 		titles: {
@@ -512,7 +516,12 @@ export default {
 			draft: "Draft",
 		},
 		loading: "Loading post…",
-		go_to_post: "View published post",
+		list: {
+			type_filter: "Filter by type",
+			go_to_post: "View published post",
+			post_results: "Post results",
+			search: "Search post name",
+		},
 		general: {
 			heading: "General",
 			title: {
