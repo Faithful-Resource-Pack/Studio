@@ -168,7 +168,7 @@ export default {
 			axios
 				.get(`${this.$root.apiURL}/users/roles`)
 				.then((response) => {
-					this.roles = response.data;
+					this.roles = response.data.sort();
 				})
 				.catch((error) => {
 					console.error(error);
