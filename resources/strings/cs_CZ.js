@@ -71,6 +71,7 @@ export default {
 			report: "Nahlásit",
 			publish: "Zveřejnit",
 			save_draft: "Uložit jako koncept",
+			to_top: "Vrátit se na začátek stránky",
 		},
 		tabs: {
 			general: {
@@ -254,7 +255,6 @@ export default {
 		stretched_switcher: "Zobrazení na celou šířku",
 		animated_switcher: "Přehrávat animované textury",
 		share: "Sdílet texturu",
-		to_top: "Vrátit se na začátek stránky",
 		share_link_copied_to_clipboard: "Odkaz pro sdílení zkopírován do schránky",
 		authors_copied_to_clipboard: "Autoři odeslaných textur zkopírováni do schránky",
 		loading_message: "Načítání výsledků z galerie…",

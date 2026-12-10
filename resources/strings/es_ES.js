@@ -71,6 +71,7 @@ export default {
 			report: "Reportar",
 			publish: "Publicar",
 			save_draft: "Guardar como borrador",
+			to_top: "Volver al inicio de la página",
 		},
 		tabs: {
 			general: {
@@ -254,7 +255,6 @@ export default {
 		stretched_switcher: "Vista de ancho completo",
 		animated_switcher: "Mostrar animaciones",
 		share: "Compartir textura",
-		to_top: "Volver al inicio de la página",
 		share_link_copied_to_clipboard: "Enlace para compartir copiado al portapapeles",
 		authors_copied_to_clipboard: "Se copiaron al portapapeles los autores del envío de la textura",
 		loading_message: "Cargando resultados de la galería…",

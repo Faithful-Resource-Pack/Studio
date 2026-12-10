@@ -63,6 +63,7 @@ export default {
 			confirm: "Bestätigen",
 			publish: "Veröffentlichen",
 			save_draft: "Als Entwurf speichern",
+			to_top: "Zurück zum Seitenstart",
 		},
 		tabs: {
 			general: {
@@ -234,7 +235,6 @@ export default {
 		stretched_switcher: "Ansicht mit voller Breite",
 		animated_switcher: "Animierte Texturen abspielen",
 		share: "Textur teilen",
-		to_top: "Zurück zum Seitenstart",
 		share_link_copied_to_clipboard: "Freigabelink in Zwischenablage kopiert",
 		authors_copied_to_clipboard: "Autoren der Textur in die Zwischenablage kopiert",
 		loading_message: "Lade Galerieergebnisse…",

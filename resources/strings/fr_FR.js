@@ -71,6 +71,7 @@ export default {
 			report: "Signaler",
 			publish: "Publier",
 			save_draft: "Enregistrer comme brouillon",
+			to_top: "Revenir au début de la page",
 		},
 		tabs: {
 			general: {
@@ -254,7 +255,6 @@ export default {
 		stretched_switcher: "Vue en pleine largeur",
 		animated_switcher: "Jouer les animations",
 		share: "Partager la texture",
-		to_top: "Revenir au début de la page",
 		share_link_copied_to_clipboard: "Lien copié dans le presse-papiers",
 		authors_copied_to_clipboard:
 			"Les auteurs ayant soumis la texture ont été copiés dans le presse-papiers",

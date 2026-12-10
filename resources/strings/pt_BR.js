@@ -71,6 +71,7 @@ export default {
 			report: "Reportar",
 			publish: "Publicar",
 			save_draft: "Salvar como rascunho",
+			to_top: "Retornar ao início da página",
 		},
 		tabs: {
 			general: {
@@ -254,7 +255,6 @@ export default {
 		stretched_switcher: "Visualização completa de largura",
 		animated_switcher: "Reproduzir texturas animadas",
 		share: "Compartilhar textura",
-		to_top: "Retornar ao início da página",
 		share_link_copied_to_clipboard: "Link de compartilhamento copiado para a área de transferência",
 		authors_copied_to_clipboard:
 			"Autores do envio de textura copiados para a área de transferência",

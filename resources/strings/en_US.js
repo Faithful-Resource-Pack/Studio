@@ -72,6 +72,7 @@ export default {
 			report: "Report",
 			publish: "Publish",
 			save_draft: "Save as draft",
+			to_top: "Return to page start",
 		},
 		tabs: {
 			general: {
@@ -251,7 +252,6 @@ export default {
 		stretched_switcher: "Full width view",
 		animated_switcher: "Play animated textures",
 		share: "Share texture",
-		to_top: "Return to page start",
 		share_link_copied_to_clipboard: "Share link copied to clipboard",
 		authors_copied_to_clipboard: "Texture submission authors copied to clipboard",
 		loading_message: "Loading gallery results…",

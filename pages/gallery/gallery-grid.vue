@@ -50,17 +50,6 @@
 				/>
 			</tippy-component>
 		</div>
-
-		<!-- already a scroll listener here so we can reuse it -->
-		<v-btn
-			v-show="scrollY > 500"
-			fab
-			class="go-up-btn"
-			:title="$root.lang().gallery.to_top"
-			@click="toTop"
-		>
-			<v-icon large>mdi-chevron-up</v-icon>
-		</v-btn>
 	</infinite-scroller>
 </template>
 
@@ -121,8 +110,6 @@ export default {
 			loadedContributions: {},
 			// number of displayed results
 			displayedResults: 1,
-			// go to the top arrow
-			scrollY: 0,
 			// list of animated textures ids
 			animatedTextures: [],
 			// must maintain static references to listeners for unmounting
@@ -130,14 +117,6 @@ export default {
 		};
 	},
 	methods: {
-		toTop() {
-			document.getElementById("main").scrollTo({
-				top: 0,
-				behavior: "smooth",
-			});
-			// prevents page becoming really slow from too many displayed results after going up
-			this.displayedResults = this.pageLength;
-		},
 		showMore() {
 			this.displayedResults += this.pageLength;
 		},
@@ -268,12 +247,5 @@ export default {
 .theme--dark .gallery-texture-in-container {
 	background-size: cover !important;
 	background: url(/resources/transparency.png);
-}
-
-.go-up-btn {
-	position: fixed;
-	bottom: 64px;
-	right: 64px;
-	z-index: 202;
 }
 </style>
