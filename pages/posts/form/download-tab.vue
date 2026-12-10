@@ -64,13 +64,18 @@
 			</template>
 			<template v-else>
 				<v-col cols="12" sm="3">
-					<v-text-field v-model="download.name" :label="$root.lang().posts.download.name" />
+					<v-text-field
+						v-model="download.name"
+						:label="$root.lang().posts.download.name"
+						hide-details
+					/>
 				</v-col>
 				<v-col>
 					<v-text-field
 						v-model="download.link"
 						:label="$root.lang().posts.download.link"
 						:placeholder="$root.lang().posts.download.link_placeholder"
+						hide-details
 					/>
 				</v-col>
 				<v-col class="flex-grow-0 flex-shrink-0">
@@ -85,16 +90,16 @@
 				</v-col>
 			</template>
 		</v-row>
+		<!-- disable whichever system is not being used (can't mix categories/singles) -->
 		<v-row>
 			<v-col>
-				<!-- deprecated, only used for old forms -->
-				<v-btn block color="secondary" disabled @click="addSingleItem">
+				<v-btn block color="secondary" :disabled="type === 'category'" @click="addSingleItem">
 					<v-icon left>mdi-plus</v-icon>
 					{{ $root.lang().posts.download.add_single_item }}
 				</v-btn>
 			</v-col>
 			<v-col>
-				<v-btn block color="secondary" @click="addCategory">
+				<v-btn block color="secondary" :disabled="type === 'single'" @click="addCategory">
 					<v-icon left>mdi-playlist-plus</v-icon>
 					{{ $root.lang().posts.download.add_category }}
 				</v-btn>
@@ -123,6 +128,7 @@ export default {
 	data() {
 		return {
 			downloads: [],
+			type: null,
 		};
 	},
 	methods: {
@@ -141,13 +147,16 @@ export default {
 		removeItemInCategory(i, j) {
 			this.downloads[i].items.splice(j, 1);
 			// remove category if there's no items in it
-			if (!this.downloads[i].items.length) this.downloads.splice(i, 1);
+			if (!this.downloads[i].items.length) this.removeItem(i);
 		},
 	},
 	watch: {
 		value: {
 			handler(n) {
 				this.downloads = n;
+				// handle validation here so we don't have to edit every method
+				if (n.length > 0) this.type = "category" in n[0] ? "category" : "single";
+				else this.type = null;
 			},
 			immediate: true,
 		},
