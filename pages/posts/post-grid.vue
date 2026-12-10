@@ -50,7 +50,7 @@
 				</v-card-title>
 				<v-card-subtitle>{{ postTitle(post.title).subtitle }}</v-card-subtitle>
 				<v-card-text class="d-flex align-start flex-grow-1">
-					<v-icon size="small" :color="post.published ? 'green' : 'yellow'">
+					<v-icon small :color="post.published ? 'green' : 'yellow'">
 						{{ post.published ? "mdi-check-circle" : "mdi-clock" }}
 					</v-icon>
 					<!-- by default it grows to the full container -->
