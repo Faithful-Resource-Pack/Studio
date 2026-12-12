@@ -42,7 +42,7 @@ export default [
 					{
 						path: "/profile",
 						component: ProfilePage,
-						name: "Profile",
+						name: "Customize your profile",
 					},
 				],
 			},
