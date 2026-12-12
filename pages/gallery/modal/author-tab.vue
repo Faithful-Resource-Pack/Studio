@@ -13,15 +13,31 @@
 					<v-data-table
 						dense
 						:headers="headers"
-						:items="getContributions(pack)"
+						:items="filterContributions(pack)"
 						hide-default-footer
 						disable-pagination
 						:no-data-text="$root.lang().gallery.modal.no_contributions"
 					>
 						<template #item.authors="{ value }">
-							<span class="hover-underline" @click="copySubmissionAuthors(value)">
-								{{ formatAuthors(value) }}
-							</span>
+							<v-btn
+								x-small
+								icon
+								class="text--secondary mr-1"
+								@click="copySubmissionAuthors(value)"
+							>
+								<v-icon x-small>mdi-content-copy</v-icon>
+							</v-btn>
+							<a
+								v-for="(author, i) in value"
+								:href="`https://faithfulpack.net/user/${author.id}`"
+								target="_blank"
+								rel="noopener noreferrer"
+								class="text--primary"
+							>
+								<!-- doing this with .join would be easier but we need links to work -->
+								<span class="hover-underline">{{ author.username }}</span>
+								<template v-if="i !== value.length - 1">, </template>
+							</a>
 						</template>
 					</v-data-table>
 				</v-col>
@@ -95,9 +111,6 @@ export default {
 		};
 	},
 	methods: {
-		formatAuthors(authors) {
-			return authors.map((a) => a.username).join(", ");
-		},
 		copySubmissionAuthors(authors) {
 			const authorString = authors
 				.map((a) => {
@@ -111,7 +124,7 @@ export default {
 			navigator.clipboard.writeText(authorString);
 			this.$root.showSnackbar(this.$root.lang().gallery.authors_copied_to_clipboard, "success");
 		},
-		getContributions(pack) {
+		filterContributions(pack) {
 			return this.contributions
 				.filter((el) => pack === el.pack)
 				.sort((a, b) => b.date - a.date)
