@@ -14,23 +14,21 @@
 			</v-btn>
 		</div>
 		<v-card class="main-container mb-2 pa-4">
-			<h2 class="text-h5 mb-5">{{ $root.lang().profile.general.title }}</h2>
+			<h2 class="text-h5 mb-3">{{ $root.lang().profile.general.title }}</h2>
 			<general-section v-model="localUser" :validate="validate" />
 
-			<h2 class="text-h5 mb-5">{{ $root.lang().profile.general.bio.label }}</h2>
-			<tabbed-text-field
-				v-model="localUser.bio"
-				class="mb-5"
-				:textareaProps="{
-					rules: bioRules,
-					counter: bioMaxLength,
-					placeholder: $root.lang().profile.general.bio.placeholder,
-					hint: $root.lang().profile.general.bio.hint,
-				}"
-			/>
-
-			<h2 class="text-h5 mb-5">{{ $root.lang().profile.social.title }}</h2>
+			<h2 class="text-h5 mb-3 mt-6">{{ $root.lang().profile.social.title }}</h2>
 			<social-section v-model="localUser" :validate="validate" />
+
+			<h2 class="text-h5 mb-3 mt-6">{{ $root.lang().profile.privacy.title }}</h2>
+			<v-checkbox v-model="localUser.anonymous" class="extended-checkbox" hide-details>
+				<template #label>
+					<p class="text--primary mb-2">
+						{{ $root.lang().profile.privacy.anonymous.label }}
+					</p>
+					<p class="my-0">{{ $root.lang().profile.privacy.anonymous.hint }}</p>
+				</template>
+			</v-checkbox>
 
 			<v-card-actions class="form-actions mt-5">
 				<v-btn text color="error darken-1" @click="openDeleteModal">
@@ -56,7 +54,6 @@ import axios from "axios";
 
 import GeneralSection from "./general-section.vue";
 import SocialSection from "./social-section.vue";
-import TabbedTextField from "@components/tabbed-text-field.vue";
 import UserRemoveConfirm from "../users/user-remove-confirm.vue";
 
 export default {
@@ -64,22 +61,12 @@ export default {
 	components: {
 		GeneralSection,
 		SocialSection,
-		TabbedTextField,
 		UserRemoveConfirm,
 	},
 	data() {
 		return {
 			localUser: {},
-			bioMaxLength: 300,
 			validationObject: {},
-			bioRules: [
-				(b) =>
-					this.validate(
-						"bio:length",
-						b.length <= this.bioMaxLength,
-						this.$root.lang().profile.general.bio.rules.length.replace("%d", this.bioMaxLength),
-					),
-			],
 			deleteModalOpen: false,
 			sending: false,
 		};

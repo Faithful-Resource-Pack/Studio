@@ -212,6 +212,8 @@ export default {
 					length: "A bio deve ter menos de %d caracteres",
 				},
 			},
+		},
+		privacy: {
 			anonymous: {
 				label: "Anônimo",
 				hint: "Desativar página de perfil e ocultar nome de usuário e skin do Minecraft na galeria de texturas. Nomes de usuário ainda estarão acessíveis em envios de texturas para propósitos de crédito, mas não aparecerão em nenhum outro lugar.",

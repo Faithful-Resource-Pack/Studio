@@ -212,6 +212,8 @@ export default {
 					length: "Bio musí obsahovat méně než %d znaků",
 				},
 			},
+		},
+		privacy: {
 			anonymous: {
 				label: "Anonym",
 				hint: "Zakáže stránku profilu a skryje uživatelské jméno a Minecraftový skin v galerii textur. Uživatelské jméno bude stále viditelné v odeslaných texturách pro účely kreditace, avšak nezobrazí se nikde jinde.",

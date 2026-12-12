@@ -1,6 +1,6 @@
 <template>
 	<div
-		class="d-flex flex-row justify-center align-start mb-5"
+		class="d-flex flex-row justify-center align-start"
 		:class="{ 'flex-wrap': $vuetify.breakpoint.xs }"
 	>
 		<img class="mx-5" :src="avatar" :alt="$root.lang().profile.general.uuid.skin_alt_text" />
@@ -15,6 +15,16 @@
 					:label="$root.lang().profile.general.username.label"
 					:hint="$root.lang().profile.general.username.hint"
 				/>
+				<v-textarea
+					v-model="localUser.bio"
+					rows="3"
+					no-resize
+					:rules="bioRules"
+					:counter="bioMaxLength"
+					clearable
+					:label="$root.lang().profile.general.bio.label"
+					:hint="$root.lang().profile.general.bio.hint"
+				/>
 				<v-text-field
 					v-model="localUser.uuid"
 					placeholder="aaabbbcc-ddee-1122-3344-zzz555aadd33"
@@ -24,14 +34,6 @@
 					:label="$root.lang().profile.general.uuid.label"
 					:hint="$root.lang().profile.general.uuid.hint"
 				/>
-				<v-checkbox v-model="localUser.anonymous" class="extended-checkbox" hide-details>
-					<template #label>
-						<p class="text--primary mb-2">
-							{{ $root.lang().profile.general.anonymous.label }}
-						</p>
-						<p class="my-0">{{ $root.lang().profile.general.anonymous.hint }}</p>
-					</template>
-				</v-checkbox>
 			</v-form>
 		</div>
 	</div>
@@ -56,6 +58,7 @@ export default {
 			localUser: {},
 			usernameMinLength: 2,
 			usernameMaxLength: 24,
+			bioMaxLength: 160,
 			uuidMaxLength: 36,
 			usernameRules: [
 				(u) =>
@@ -73,6 +76,14 @@ export default {
 						this.$root
 							.lang()
 							.profile.general.username.rules.max.replace("%d", this.usernameMaxLength),
+					),
+			],
+			bioRules: [
+				(b) =>
+					this.validate(
+						"bio:length",
+						b && b.length <= this.bioMaxLength,
+						this.$root.lang().profile.general.bio.rules.length.replace("%d", this.bioMaxLength),
 					),
 			],
 			uuidRules: [

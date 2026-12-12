@@ -193,6 +193,13 @@ export default {
 					max: "Username must be fewer than %d characters",
 				},
 			},
+			bio: {
+				label: "Bio",
+				placeholder: "Bio",
+				rules: {
+					length: "Bio must be fewer than %d characters",
+				},
+			},
 			uuid: {
 				label: "Minecraft profile UUID",
 				hint: "Your skin will be displayed on your profile page and add-ons",
@@ -200,18 +207,6 @@ export default {
 				rules: {
 					length: "UUID must be exactly 36 characters long",
 				},
-			},
-			bio: {
-				label: "Bio",
-				placeholder: "Bio",
-				hint: "You can use Markdown formatting to style your bio!",
-				rules: {
-					length: "Bio must be fewer than %d characters",
-				},
-			},
-			anonymous: {
-				label: "Anonymous",
-				hint: "Disables profile page and hides username and Minecraft skin in the texture gallery. Username will still be accessible in texture submissions for crediting purposes, but won't appear anywhere else.",
 			},
 		},
 		social: {
@@ -231,6 +226,13 @@ export default {
 				rules: {
 					valid: "URL must be valid",
 				},
+			},
+		},
+		privacy: {
+			title: "Privacy",
+			anonymous: {
+				label: "Anonymous",
+				hint: "Disables profile page and hides username and Minecraft skin in the texture gallery. Username will still be accessible in texture submissions for crediting purposes, but won't appear anywhere else.",
 			},
 		},
 		save_changes: "Save changes",

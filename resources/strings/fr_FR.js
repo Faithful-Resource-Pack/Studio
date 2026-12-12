@@ -212,6 +212,8 @@ export default {
 					length: "Votre bio doit faire moins de %d caractères",
 				},
 			},
+		},
+		privacy: {
 			anonymous: {
 				label: "Anonyme",
 				hint: "Désactive la page de profil et masque le nom d'utilisateur et le thème Minecraft dans la galerie de textures. Le nom d'utilisateur sera toujours accessible dans les soumissions de textures à des fins de crédit, mais n'apparaîtra nulle part ailleurs.",
