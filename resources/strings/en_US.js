@@ -195,7 +195,7 @@ export default {
 			},
 			bio: {
 				label: "Bio",
-				placeholder: "Bio",
+				placeholder: "About me…",
 				rules: {
 					length: "Bio must be fewer than %d characters",
 				},
@@ -643,6 +643,7 @@ export default {
 				id: "Discord ID",
 				id_hint: "Changing the Discord ID will update all related contributions and add-ons",
 				username: "Username",
+				bio: "Bio",
 				uuid: "Minecraft profile UUID",
 				roles: "User roles",
 				anonymous: "Anonymous",

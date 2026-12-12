@@ -6,25 +6,18 @@
 		@close="$emit('close')"
 		@submit="send"
 	>
-		<v-row>
-			<v-col v-if="$vuetify.breakpoint.smAndUp" cols="3">
-				<img
-					:src="`https://vzge.me/full/256/${formData.uuid || 'X-Steve'}`"
-					:alt="$root.lang().profile.general.uuid.skin_alt_text"
-					style="width: 100%; max-width: 250"
-				/>
-			</v-col>
-			<v-col cols="12" sm="9">
-				<v-form ref="form" lazy-validation>
-					<v-text-field
-						v-model="formData.id"
-						:color="color"
-						required
-						clearable
-						persistent-hint
-						:hint="add ? undefined : '⚠️ ' + $root.lang().database.users.modal.id_hint"
-						:label="$root.lang().database.users.modal.id"
-					/>
+		<v-form ref="form" lazy-validation>
+			<v-text-field
+				v-model="formData.id"
+				:color="color"
+				required
+				clearable
+				persistent-hint
+				:hint="add ? undefined : '⚠️ ' + $root.lang().database.users.modal.id_hint"
+				:label="$root.lang().database.users.modal.id"
+			/>
+			<v-row>
+				<v-col cols="12" sm="9">
 					<v-text-field
 						v-model="formData.username"
 						:color="color"
@@ -32,40 +25,57 @@
 						clearable
 						:label="$root.lang().database.users.modal.username"
 					/>
+					<v-textarea
+						v-model="formData.bio"
+						rows="3"
+						no-resize
+						:color="color"
+						:item-color="color"
+						required
+						clearable
+						:label="$root.lang().database.users.modal.bio"
+					/>
 					<v-text-field
 						v-model="formData.uuid"
 						:color="color"
 						clearable
 						:label="$root.lang().database.users.modal.uuid"
 					/>
-					<v-select
-						v-model="formData.roles"
-						:color="color"
-						:item-color="color"
-						required
-						multiple
-						small-chips
-						deletable-chips
-						:items="roles"
-						:label="$root.lang().database.users.modal.roles"
+				</v-col>
+				<v-col v-if="$vuetify.breakpoint.smAndUp" cols="3">
+					<img
+						:src="`https://vzge.me/full/256/${formData.uuid || 'X-Steve'}?y=-40`"
+						:alt="$root.lang().profile.general.uuid.skin_alt_text"
+						style="width: 100%; max-width: 250"
 					/>
-					<v-checkbox
-						v-model="formData.anonymous"
-						class="extended-checkbox"
-						:color="color"
-						required
-						clearable
-					>
-						<template #label>
-							<p class="text--primary mb-2">
-								{{ $root.lang().database.users.modal.anonymous }}
-							</p>
-							<p>{{ $root.lang().profile.general.anonymous.hint }}</p>
-						</template>
-					</v-checkbox>
-				</v-form>
-			</v-col>
-		</v-row>
+				</v-col>
+			</v-row>
+			<v-select
+				v-model="formData.roles"
+				:color="color"
+				:item-color="color"
+				required
+				multiple
+				small-chips
+				deletable-chips
+				:items="roles"
+				:label="$root.lang().database.users.modal.roles"
+			/>
+			<v-checkbox
+				v-model="formData.anonymous"
+				class="extended-checkbox"
+				:color="color"
+				required
+				clearable
+			>
+				<template #label>
+					<p class="text--primary mb-2">
+						{{ $root.lang().database.users.modal.anonymous }}
+					</p>
+					<p>{{ $root.lang().profile.privacy.anonymous.hint }}</p>
+				</template>
+			</v-checkbox>
+		</v-form>
 	</modal-form>
 </template>
 
@@ -136,7 +146,6 @@ export default {
 
 			// excess properties and therefore are not allowed
 			delete data.id;
-			delete data.bio;
 			delete data.media;
 
 			Object.keys(data).forEach((k) => (data[k] = data[k] === null ? this.defaults[k] : data[k]));

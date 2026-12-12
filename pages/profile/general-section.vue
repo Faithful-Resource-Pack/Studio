@@ -23,7 +23,7 @@
 					:counter="bioMaxLength"
 					clearable
 					:label="$root.lang().profile.general.bio.label"
-					:hint="$root.lang().profile.general.bio.hint"
+					:placeholder="$root.lang().profile.general.bio.placeholder"
 				/>
 				<v-text-field
 					v-model="localUser.uuid"
@@ -82,7 +82,7 @@ export default {
 				(b) =>
 					this.validate(
 						"bio:length",
-						b && b.length <= this.bioMaxLength,
+						(b && b.length <= this.bioMaxLength) || !b,
 						this.$root.lang().profile.general.bio.rules.length.replace("%d", this.bioMaxLength),
 					),
 			],
