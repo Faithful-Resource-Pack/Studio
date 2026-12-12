@@ -1,7 +1,7 @@
 <template>
 	<v-card :outlined="!$root.theme.isDark">
 		<div class="transparent-tabs">
-			<v-tabs v-model="tab" dense :color="activeColor">
+			<v-tabs v-model="tab" class="dense-tabs" :color="activeColor">
 				<v-tab>
 					{{ $root.lang().global.tabbed_text_field.write }}
 				</v-tab>

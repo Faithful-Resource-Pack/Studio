@@ -531,6 +531,15 @@ a:hover .database-list-avatar {
 	background-color: transparent !important;
 }
 
+// fixes the hover state slightly clipping into the corner
+.transparent-tabs {
+	overflow: hidden;
+}
+
+.dense-tabs .v-tabs-bar {
+	height: 40px;
+}
+
 // for some reason it's really small by default (looks bad with paragraph text)
 .v-card__text {
 	line-height: unset;
