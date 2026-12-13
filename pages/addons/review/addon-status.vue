@@ -1,10 +1,10 @@
 <template>
 	<v-card-text class="d-flex flex-column align-center justify-space-between flex-sm-row ga-4">
 		<div class="align-self-start align-self-sm-center">
-			<span class="uppercase text--primary">
+			<h2 class="uppercase text--primary">
 				{{ title.replace("%s", username) }}
-			</span>
-			<p v-if="status !== 'approved'" class="text--secondary text-pre-line mb-0">
+			</h2>
+			<p v-if="status !== 'approved'" class="text--secondary text-pre-line mt-2 mb-0">
 				<template v-if="reason">{{ reason }}</template>
 				<i v-else>{{ $root.lang().review.addon.labels.no_reason }}</i>
 			</p>
