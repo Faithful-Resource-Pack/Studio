@@ -89,10 +89,8 @@ export default {
 	},
 	computed: {
 		isValid() {
-			if (this.formData.version === "") return false;
 			// cannot rename to an existing version, completely bricks the db (lol)
-			if (this.versionExists(this.formData.version)) return false;
-			return true;
+			return this.formData.version && !this.versionExists(this.formData.version);
 		},
 		editionList() {
 			return settings.editions.map((e) => ({ label: e.toTitleCase(), value: e }));

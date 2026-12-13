@@ -64,7 +64,7 @@
 			</template>
 			<user-menu @open-accounts="openAccountManager" />
 		</v-menu>
-		<v-btn v-else small color="primary" class="mx-1 ms-2" :href="$root.loginURL">
+		<v-btn v-else small color="primary" class="mx-1 ms-2" :href="$root.auth.loginURL">
 			<v-icon left>mdi-login</v-icon>
 			{{ $root.lang().global.login }}
 		</v-btn>

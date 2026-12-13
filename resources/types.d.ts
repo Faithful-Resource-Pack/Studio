@@ -14,17 +14,17 @@ import strings from "./strings/en_US.js";
 // Vue has the constructor type in types/vue.d.ts
 declare module "vue/types/vue" {
 	interface DiscordUser {
-		access_token: string;
+		readonly access_token: string;
 
-		id: string;
-		discordUsername: string;
-		avatar: string;
-		banner: string;
+		readonly id: string;
+		readonly discordUsername: string;
+		readonly avatar: string;
+		readonly banner: string;
 
-		username: string;
-		uuid: string;
-		roles: string[];
-		anonymous: boolean;
+		readonly username: string;
+		readonly uuid: string;
+		readonly roles: string[];
+		readonly anonymous: boolean;
 	}
 
 	// add public method/getter types
@@ -32,7 +32,6 @@ declare module "vue/types/vue" {
 		readonly auth: ReturnType<typeof authStore>;
 		readonly translation: ReturnType<typeof translationStore>;
 		readonly theme: ReturnType<typeof themeStore>;
-		readonly loginURL: string;
 		readonly apiURL: string;
 		readonly apiOptions: AxiosRequestConfig;
 		readonly user: DiscordUser;

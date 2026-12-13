@@ -38,7 +38,7 @@
 			</v-list-item>
 		</v-list>
 
-		<v-btn block class="mt-2" color="secondary" :href="$root.loginURL">
+		<v-btn block class="mt-2" color="secondary" :href="$root.auth.loginURL">
 			<v-icon left>mdi-plus</v-icon>
 			{{ $root.lang().global.account_manager.add_account }}
 		</v-btn>

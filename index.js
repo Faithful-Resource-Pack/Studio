@@ -221,15 +221,9 @@ const app = new Vue({
 	},
 	computed: {
 		// the entire user store state becomes the user property
-		...mapState(authStore, {
-			user: (store) => store.$state,
-		}),
-		...mapState(translationStore, {
-			lang: (store) => store.lang,
-		}),
-		loginURL() {
-			return `${this.apiURL}/auth/discord/studio`;
-		},
+		...mapState(authStore, { user: (store) => store.$state }),
+		// but just the lang() method for translations
+		...mapState(translationStore, { lang: (store) => store.lang }),
 		apiURL() {
 			if (
 				Vue.config.devtools &&
@@ -240,14 +234,12 @@ const app = new Vue({
 				return window.apiURL.replace("localhost", location.host.split(":")[0]);
 			return window.apiURL;
 		},
+		/** Get Axios-ready API options for making privileged requests */
 		apiOptions() {
-			// can be adjusted with new auth values as needed
-			return {
-				headers: { discord: this.user.access_token },
-			};
+			return { headers: { discord: this.user.access_token } };
 		},
 		/**
-		 * Check user perms & add (or not) tabs & routes following user perms
+		 * Check user perms and add (or not) tabs/routes following user permissions
 		 * @returns all tabs to be added in the html
 		 */
 		availableTabs() {
@@ -274,32 +266,19 @@ const app = new Vue({
 					.filter((tab) => tab.subtabs.length)
 			);
 		},
-		/**
-		 * Tell if the user is logged in
-		 */
+		/** Check if the user is logged in */
 		isLoggedIn() {
-			return this.user && this.user.id && this.user.id !== undefined;
+			return this.user && this.user.id !== undefined;
 		},
-		/**
-		 * Tell if the user has administrator permissions (manager/dev)
-		 */
+		/** Check if the user has administrator permissions (manager/dev) */
 		isAdmin() {
-			// if not logged in
-			if (!this.isLoggedIn) return false;
-
-			// if user not loaded
-			if (!this.user) return false;
-
-			// check roles
-			return this.user.roles.includes("Administrator");
+			return this.isLoggedIn && this.user.roles.includes("Administrator");
 		},
-		/**
-		 * Get user's roles in real time
-		 * @returns user discord roles
-		 */
+		/** Get user's roles in real time for tab validation */
 		userRoles() {
 			return this.user.roles;
 		},
+		/** Check whether to show loading page or if app is ready to load */
 		appLoading() {
 			return !this.settingsLoaded || !this.loginResolved;
 		},

@@ -32,7 +32,7 @@
 					</span>
 				</div>
 			</div>
-			<v-btn v-if="!$root.isLoggedIn" text color="primary" :href="$root.loginURL">
+			<v-btn v-if="!$root.isLoggedIn" text color="primary" :href="$root.auth.loginURL">
 				<v-icon left>mdi-login</v-icon>
 				{{ $root.lang().dashboard.profile.login_button }}
 			</v-btn>

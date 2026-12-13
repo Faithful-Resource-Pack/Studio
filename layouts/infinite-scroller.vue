@@ -49,8 +49,7 @@ export default {
 	},
 	computed: {
 		showToTopBtn() {
-			if (this.hideUpButton) return false;
-			return this.scrollY > SHOW_TOP_BTN_THRESHOLD;
+			return !this.hideUpButton && this.scrollY > SHOW_TOP_BTN_THRESHOLD;
 		},
 	},
 	mounted() {

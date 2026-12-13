@@ -105,10 +105,8 @@ export default {
 			return settings.editions.map((e) => ({ label: e.toTitleCase(), value: e }));
 		},
 		isValid() {
-			if (!this.form.version) return false;
 			// cannot rename to an existing version, completely bricks the db (lol)
-			if (this.versionExists(this.form.version)) return false;
-			return true;
+			return this.form.version && !this.versionExists(this.form.version);
 		},
 	},
 	watch: {

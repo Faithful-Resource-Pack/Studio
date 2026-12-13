@@ -73,15 +73,13 @@ export default {
 	},
 	methods: {
 		validate(scope, value, msg) {
-			const nonSocialScopes = ["username:", "uuid:", "bio:"];
+			const nonSocialScopes = ["username:", "bio:", "uuid:"];
 
-			if (nonSocialScopes.some((tag) => scope.startsWith(tag))) {
-				// socials are validated separately since there's multiple of them
+			// socials are validated separately since there's multiple of them
+			if (nonSocialScopes.some((tag) => scope.startsWith(tag)))
 				this.$set(this.validationObject, scope, value);
-			}
 
-			if (value) return true;
-			return msg.toString();
+			return value || msg.toString();
 		},
 		send() {
 			this.sending = true;
@@ -154,15 +152,10 @@ export default {
 		},
 		canSubmit() {
 			// media handled separately since there's multiple
-			if (
-				(this.localUser.media || []).some((m) => {
-					if (!String.urlRegex.test(m.link)) return true;
-					if (!settings.socials.includes(m.type)) return true;
-					return false;
-				})
-			)
-				return false;
-			return Object.values(this.validationObject).every((v) => v === true);
+			const isMediaValid = (this.localUser.media || []).every(
+				(m) => String.urlRegex.test(m.link) && settings.socials.includes(m.type),
+			);
+			return isMediaValid && Object.values(this.validationObject).every((v) => v === true);
 		},
 	},
 	created() {

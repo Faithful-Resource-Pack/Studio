@@ -187,4 +187,9 @@ export default defineStore("auth", {
 			});
 		},
 	},
+	getters: {
+		loginURL() {
+			return `${window.apiURL}/auth/discord/studio`;
+		},
+	},
 });
