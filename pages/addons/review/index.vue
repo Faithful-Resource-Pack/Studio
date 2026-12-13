@@ -37,6 +37,7 @@
 				<review-list
 					v-model="selectedAddonId"
 					:items="selectedListItems"
+					:status="status"
 					:activeColor="pageColor"
 					style="width: 256px"
 				/>
@@ -231,14 +232,6 @@ export default {
 		},
 	},
 	watch: {
-		status: {
-			handler(n) {
-				// select first if not empty
-				const matchingAddons = this.addons[n];
-				this.selectedAddonId = matchingAddons.length ? matchingAddons[0].id : undefined;
-			},
-			immediate: true,
-		},
 		"$route.query": {
 			handler(params, prev) {
 				if (JSON.stringify(params) === JSON.stringify(prev)) return;
@@ -249,6 +242,9 @@ export default {
 		},
 	},
 	created() {
+		// list links rely on status already being in query params
+		if (!this.$route.query.status)
+			this.$router.push({ query: { ...this.$route.query, status: this.status } });
 		this.updateSearch();
 	},
 	mounted() {

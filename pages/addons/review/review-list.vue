@@ -90,9 +90,15 @@ export default {
 	},
 	watch: {
 		// focus and reset search
-		"$route.query.status"() {
-			this.search = null;
-			this.$refs.reviewSearch?.focus();
+		"$route.query.status": {
+			handler() {
+				this.search = null;
+				this.$refs.reviewSearch?.focus();
+
+				// only add initial id in desktop component because mobile can have nothing open
+				this.$router.push({ query: { ...this.$route.query, id: this.items[0].key } });
+			},
+			immediate: true,
 		},
 	},
 };
