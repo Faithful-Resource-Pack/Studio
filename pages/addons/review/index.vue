@@ -78,34 +78,6 @@ import MobileReviewer from "./mobile-reviewer.vue";
 
 import { generatePageStyles } from "@helpers/colors.js";
 
-const searchMixin = {
-	methods: {
-		/**
-		 * Gets a specific param
-		 * @param {string} name Search param name
-		 * @returns {String|null} param value
-		 */
-		searchGet(name) {
-			return this.$route.query[name];
-		},
-		/**
-		 * Updates search param with new
-		 * @param {string} name Search param name
-		 * @param {any} value given value
-		 */
-		searchSet(name, value) {
-			if (this.$route.query[name] === value) return;
-			this.$router.push({ query: { ...this.$route.query, [name]: String(value) } });
-		},
-		searchDelete(name) {
-			const query = { ...this.$route.query };
-			if (query[name] === undefined) return;
-			delete query[name];
-			this.$router.push({ query });
-		},
-	},
-};
-
 export default {
 	name: "addon-review-page",
 	components: {
@@ -117,7 +89,6 @@ export default {
 		ReviewList,
 		ReviewPreview,
 	},
-	mixins: [searchMixin],
 	data() {
 		return {
 			pageColor: "yellow darken-3",
@@ -148,7 +119,7 @@ export default {
 	methods: {
 		changeStatus(id, status) {
 			// cool trick to reuse the same event when deleting addons
-			if (status === "deleted") return this.reloadAddons();
+			if (status === "deleted") return this.onAddonStatusChange();
 
 			switch (status) {
 				case "approved":
@@ -167,7 +138,14 @@ export default {
 				.wrapSnackbar(
 					axios.put(`${this.$root.apiURL}/addons/${id}/review`, data, this.$root.apiOptions),
 				)
-				.then(() => this.reloadAddons());
+				.then(() => this.onAddonStatusChange());
+		},
+		onAddonStatusChange() {
+			this.loading = true;
+
+			// focused addon is no longer in the same status list so remove the param and reload
+			this.$router.push({ query: { ...this.$route.query, id: undefined } });
+			this.getAddons();
 		},
 		openReasonModal(addon, reasonType = "denied") {
 			this.reasonType = reasonType;
@@ -176,12 +154,6 @@ export default {
 		},
 		closeReasonModal(success = false, reason) {
 			if (success) this.reviewAddon(this.reasonModalId, this.reasonType, reason);
-		},
-		reloadAddons() {
-			this.loading = true;
-			// focused addon is no longer in the same status list so remove the param and reload
-			this.searchDelete("id");
-			this.getAddons();
 		},
 		async getAddons() {
 			const res = await axios.get(`${this.$root.apiURL}/addons/raw`, this.$root.apiOptions);
@@ -213,10 +185,12 @@ export default {
 			});
 		},
 		updateSearch() {
-			this.status = this.searchGet("status") || this.status;
+			this.status = this.$route.query.status || this.status;
 			this.$nextTick(() => {
+				// if selected from list, use existing query id from route change
+				// otherwise (e.g. changing categories), use first addon in list
 				this.selectedAddonId =
-					this.searchGet("id") || this.addons[this.status][0]?.id || this.selectedAddonId;
+					this.$route.query.id || this.addons[this.status][0]?.id || this.selectedAddonId;
 			});
 		},
 	},
