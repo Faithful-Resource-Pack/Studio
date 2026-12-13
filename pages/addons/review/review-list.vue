@@ -95,8 +95,9 @@ export default {
 				this.search = null;
 				this.$refs.reviewSearch?.focus();
 
-				// only add initial id in desktop component because mobile can have nothing open
-				this.$router.push({ query: { ...this.$route.query, id: this.items[0].key } });
+				// add initial id here and not mobile-reviewer since accordions can be fully collapsed
+				if (this.$route.query.id === undefined)
+					this.$router.push({ query: { ...this.$route.query, id: this.items[0].key } });
 			},
 			immediate: true,
 		},
