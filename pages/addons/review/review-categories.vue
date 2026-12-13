@@ -1,7 +1,7 @@
 <template>
 	<v-row justify="center" dense>
 		<v-col
-			v-for="{ key, label, color, count } in categories"
+			v-for="{ key, label, color, icon, count } in categories"
 			:key="key"
 			cols="12"
 			:md="12 / (categories.length || 1)"
@@ -9,13 +9,12 @@
 		>
 			<v-card
 				class="py-2 px-4 d-flex align-center overflow-hidden main-container"
-				:class="categoryClass(key)"
+				:class="{ [`${activeColor} selected`]: key === status }"
 				style="height: 100%"
 				:to="`/addons/review?status=${key}`"
 			>
-				<v-badge inline dot left :color="color" class="ml-n1">
-					<div class="subtitle-1 mx-1">{{ label }}</div>
-				</v-badge>
+				<v-icon :color="color" small left>{{ icon }}</v-icon>
+				{{ label }}
 				<v-spacer />
 				<span class="font-weight-bold">{{ count }}</span>
 			</v-card>
@@ -32,18 +31,13 @@ export default {
 			required: true,
 		},
 		categories: {
-			// { key: string, label: string, color: string, count: string }[]
+			// { key: string, label: string, color: string, icon: string, count: string }[]
 			type: Array,
 			required: true,
 		},
 		activeColor: {
 			type: String,
 			required: true,
-		},
-	},
-	methods: {
-		categoryClass(category) {
-			return category === this.status ? `${this.activeColor} selected` : "";
 		},
 	},
 };

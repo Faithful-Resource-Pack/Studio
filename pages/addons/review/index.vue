@@ -84,17 +84,23 @@ export default {
 			pageColor: "yellow darken-3",
 			pageStyles: "",
 			textColorOnPage: "white--text",
-			colors: {
-				approved: "green",
-				pending: "yellow",
-				denied: "red",
-				archived: "grey",
-			},
 			addons: {
 				pending: [],
 				approved: [],
 				denied: [],
 				archived: [],
+			},
+			colors: {
+				pending: "yellow",
+				approved: "green",
+				denied: "red",
+				archived: "grey",
+			},
+			icons: {
+				pending: "mdi-clock",
+				approved: "mdi-check-circle",
+				denied: "mdi-close-circle",
+				archived: "mdi-archive",
 			},
 			loading: true,
 			authors: [],
@@ -189,10 +195,11 @@ export default {
 			return this.addons[this.status];
 		},
 		categories() {
-			return Object.entries(this.addons).map(([cat, addons], i) => ({
-				key: cat,
-				label: this.$root.lang().review.titles[cat],
-				color: this.colors[cat],
+			return Object.entries(this.addons).map(([category, addons], i) => ({
+				key: category,
+				label: this.$root.lang().review.titles[category],
+				color: this.colors[category],
+				icon: this.icons[category],
 				count: addons.length,
 			}));
 		},
