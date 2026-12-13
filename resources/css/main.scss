@@ -555,3 +555,8 @@ a:hover .database-list-avatar {
 .block .v-skeleton-loader__button {
 	width: auto;
 }
+
+.v-skeleton-loader__image.v-skeleton-loader__bone {
+	aspect-ratio: 16 / 9;
+	height: auto;
+}
