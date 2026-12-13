@@ -1,23 +1,23 @@
 <template>
 	<v-row justify="center" dense>
 		<v-col
-			v-for="(cat, i) in categories"
-			:key="cat.value"
+			v-for="{ key, label, color, count } in categories"
+			:key="key"
 			cols="12"
 			:md="12 / (categories.length || 1)"
 			sm="6"
 		>
 			<v-card
 				class="py-2 px-4 d-flex align-center overflow-hidden main-container"
-				:class="classes[i]"
+				:class="categoryClass(key)"
 				style="height: 100%"
-				:to="statusURL(cat.value)"
+				:to="`/addons/review?status=${key}`"
 			>
-				<v-badge inline dot left :color="cat.color" class="ml-n1">
-					<div class="subtitle-1 mx-1">{{ cat.label }}</div>
+				<v-badge inline dot left :color="color" class="ml-n1">
+					<div class="subtitle-1 mx-1">{{ label }}</div>
 				</v-badge>
 				<v-spacer />
-				<span class="font-weight-bold">{{ cat.count || "" }}</span>
+				<span class="font-weight-bold">{{ count }}</span>
 			</v-card>
 		</v-col>
 	</v-row>
@@ -27,12 +27,12 @@
 export default {
 	name: "review-categories",
 	props: {
-		value: {
+		status: {
 			type: String,
 			required: true,
 		},
 		categories: {
-			// { label: string, color: string }[]
+			// { key: string, label: string, color: string, count: string }[]
 			type: Array,
 			required: true,
 		},
@@ -41,17 +41,9 @@ export default {
 			required: true,
 		},
 	},
-	emits: ["input"],
 	methods: {
-		statusURL(value) {
-			return `/addons/review?status=${value}`;
-		},
-	},
-	computed: {
-		classes() {
-			return this.categories.map((c) =>
-				c.value === this.value ? `${this.activeColor} selected` : "",
-			);
+		categoryClass(category) {
+			return category === this.status ? `${this.activeColor} selected` : "";
 		},
 	},
 };

@@ -1,8 +1,8 @@
 <template>
-	<!-- vuetify 2 doesn't support using values and v-model so we have to do it manually -->
+	<!-- vuetify 2 forces you to track accordions by index instead of a key-like property -->
 	<v-expansion-panels v-model="selectedIndex" accordion>
 		<v-expansion-panel
-			v-for="{ primary, secondary, key } in items"
+			v-for="{ primary, secondary, key } in listItems"
 			:key="key"
 			:ref="`panel-${key}`"
 			class="review-expansion-panel"
@@ -18,21 +18,21 @@
 			<v-expansion-panel-content>
 				<v-divider class="my-4" />
 				<addon-panel
-					v-if="addon"
+					v-if="selectedAddon"
 					class="ma-n4"
-					:addon="addon"
+					:addon="selectedAddon"
 					:files="files"
 					:authors="authors"
 					:packs="packs"
-					@delete="$emit('review', addon.id, 'deleted')"
+					@delete="$emit('review', selectedAddon.id, 'deleted')"
 				/>
 				<v-divider class="my-4" />
 				<addon-status
-					v-if="addon"
+					v-if="selectedAddon"
 					class="pa-0"
-					:addon="addon"
+					:addon="selectedAddon"
 					:authors="authors"
-					@review="(status) => $emit('review', addon.id, status)"
+					@review="(status) => $emit('review', selectedAddon.id, status)"
 				/>
 			</v-expansion-panel-content>
 		</v-expansion-panel>
@@ -52,13 +52,12 @@ export default {
 		AddonStatus,
 	},
 	props: {
-		addon: {
-			type: Object,
-			required: false,
-			default: undefined,
+		addons: {
+			type: Array,
+			required: true,
 		},
-		items: {
-			type: Array, // { primary: string, secondary: string, key: number }[]
+		status: {
+			type: String,
 			required: true,
 		},
 		authors: {
@@ -70,8 +69,8 @@ export default {
 			required: false,
 			default: () => [],
 		},
-		status: {
-			type: String,
+		listItemTemplate: {
+			type: Function,
 			required: true,
 		},
 	},
@@ -84,13 +83,10 @@ export default {
 	},
 	methods: {
 		onSelect(id) {
-			// closed panel, remove param and return early
-			if (this.$route.query.id === id)
-				return this.$router.push({ query: { ...this.$route.query, id: undefined } });
-
-			// opened panel so switch param and get files
-			this.$router.push({ query: { ...this.$route.query, id } });
-			this.getFiles(id);
+			// interpret clicking on an open accordion as closing it/removing the param
+			this.$router.push({
+				query: { ...this.$route.query, id: this.selectedAddon?.id === id ? undefined : id },
+			});
 		},
 		getFiles(id) {
 			this.files = [];
@@ -102,25 +98,32 @@ export default {
 			this.$refs[`panel-${id}`][0].$el.scrollIntoView({ behavior: "smooth", block: "center" });
 		},
 	},
-	watch: {
-		items: {
-			handler(items) {
-				const selectedId = this.$route.query.id;
-				const selectedIndex = items.findIndex((a) => a.key === selectedId);
-
-				if (selectedId === undefined || selectedIndex === -1) return;
-
-				// programmatically open panel using vuetify v-model and fetch files
-				this.selectedIndex = selectedIndex;
-				this.getFiles(selectedId);
-				setTimeout(() => this.scrollPanel(selectedId), 200);
-			},
-			deep: true,
-			immediate: true,
+	computed: {
+		selectedAddon() {
+			return this.addons[this.selectedIndex];
 		},
-		"$route.query.id"(n) {
-			// wait until opening animation is finished (looks better)
-			if (n !== undefined) setTimeout(() => this.scrollPanel(n), 200);
+		listItems() {
+			return this.addons.map(this.listItemTemplate);
+		},
+	},
+	watch: {
+		"$route.query.id": {
+			handler(n) {
+				// undefined is allowed unlike desktop layout
+				if (n === undefined) {
+					this.selectedIndex = undefined;
+					return;
+				}
+				if (this.addons.some((a) => a.id === n)) {
+					this.selectedIndex = this.addons.findIndex((a) => a.id === n);
+					this.getFiles(n);
+
+					// wait until opening animation is finished (looks better)
+					return setTimeout(() => this.scrollPanel(n), 200);
+				}
+				this.$router.push({ query: { ...this.$route.query, id: undefined } });
+			},
+			immediate: true,
 		},
 	},
 };

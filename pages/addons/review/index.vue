@@ -23,41 +23,33 @@
 			</v-btn>
 		</div>
 
-		<review-categories v-model="status" :activeColor="pageColor" :categories="categories" />
+		<review-categories :status="status" :categories="categories" :activeColor="pageColor" />
 		<div
 			class="review-content-container my-2"
 			:style="$vuetify.breakpoint.mdAndUp && 'height: 70vh'"
 		>
 			<!-- empty layout is shared across both mobile and desktop -->
-			<v-card v-if="!selectedListItems.length" class="main-container text-center px-4 py-8">
+			<v-card v-if="!addonsInStatus.length" class="main-container text-center px-4 py-8">
 				<loading-page v-if="loading" />
 				<ascii-error v-else :subtitle="$root.lang().review.labels[status]" />
 			</v-card>
-			<div v-else-if="$vuetify.breakpoint.mdAndUp" class="d-flex ga-2">
-				<review-list
-					v-model="selectedAddonId"
-					:items="selectedListItems"
-					:status="status"
-					:activeColor="pageColor"
-					style="width: 256px"
-				/>
-				<!-- no v-model since you can't change the active addon from the preview alone -->
-				<review-preview
-					style="width: calc(100% - 256px)"
-					:addon="selectedAddon"
-					:status="status"
-					:authors="authors"
-					:packs="packs"
-					@review="changeStatus"
-				/>
-			</div>
-			<mobile-reviewer
-				v-else
-				:addon="selectedAddon"
-				:items="selectedListItems"
-				:status="status"
+			<desktop-reviewer
+				v-else-if="$vuetify.breakpoint.mdAndUp"
+				:color="pageColor"
+				:addons="addonsInStatus"
 				:authors="authors"
 				:packs="packs"
+				:status="status"
+				:listItemTemplate="listItemTemplate"
+				@review="changeStatus"
+			/>
+			<mobile-reviewer
+				v-else
+				:addons="addonsInStatus"
+				:authors="authors"
+				:packs="packs"
+				:status="status"
+				:listItemTemplate="listItemTemplate"
 				@review="changeStatus"
 			/>
 		</div>
@@ -70,12 +62,10 @@ import axios from "axios";
 import AsciiError from "@components/ascii-error.vue";
 import LoadingPage from "@layouts/loading-page.vue";
 
-import ReasonModal from "./reason-modal.vue";
-
 import ReviewCategories from "./review-categories.vue";
-import ReviewList from "./review-list.vue";
-import ReviewPreview from "./review-preview.vue";
+import DesktopReviewer from "./desktop-reviewer.vue";
 import MobileReviewer from "./mobile-reviewer.vue";
+import ReasonModal from "./reason-modal.vue";
 
 import { generatePageStyles } from "@helpers/colors.js";
 
@@ -84,11 +74,10 @@ export default {
 	components: {
 		AsciiError,
 		LoadingPage,
+		ReviewCategories,
+		DesktopReviewer,
 		MobileReviewer,
 		ReasonModal,
-		ReviewCategories,
-		ReviewList,
-		ReviewPreview,
 	},
 	data() {
 		return {
@@ -114,7 +103,6 @@ export default {
 			reasonModalId: {},
 			reasonType: "denied",
 			status: "pending",
-			selectedAddonId: undefined,
 		};
 	},
 	methods: {
@@ -131,7 +119,7 @@ export default {
 					return this.openReasonModal(id, status);
 			}
 		},
-		reviewAddon(id, status = "approved", reason = null) {
+		reviewAddon(id, status, reason = null) {
 			if (!this.$root.isLoggedIn) return;
 
 			const data = { status, reason };
@@ -173,7 +161,6 @@ export default {
 				this.addons[status] = addons.filter((f) => f.approval.status === status);
 
 			this.loading = false;
-			this.updateSearch();
 		},
 		getAuthors() {
 			axios.get(`${this.$root.apiURL}/users/names`).then((res) => {
@@ -185,67 +172,41 @@ export default {
 				this.packs = res.data;
 			});
 		},
-		updateSearch() {
-			this.status = this.$route.query.status || this.status;
-			this.$nextTick(() => {
-				// if selected from list, use existing query id from route change
-				// otherwise (e.g. changing categories), use first addon in list
-				this.selectedAddonId =
-					this.$route.query.id || this.addons[this.status][0]?.id || this.selectedAddonId;
-			});
+		// shared across desktop/mobile
+		listItemTemplate(a) {
+			return {
+				key: String(a.id),
+				primary: a.name,
+				secondary: a.last_updated
+					? this.$root.formatDate(a.last_updated)
+					: this.$root.lang().review.addon.titles.unknown_update,
+			};
 		},
 	},
 	computed: {
-		stats() {
-			return Object.values(this.addons).map((v) => v.length);
+		addonsInStatus() {
+			if (!this.addons || !(this.status in this.addons)) return [];
+			return this.addons[this.status];
 		},
 		categories() {
-			return Object.keys(this.addons).map((cat, i) => ({
+			return Object.entries(this.addons).map(([cat, addons], i) => ({
+				key: cat,
 				label: this.$root.lang().review.titles[cat],
 				color: this.colors[cat],
-				value: cat,
-				count: this.stats[i] !== undefined ? String(this.stats[i]) : "",
+				count: addons.length,
 			}));
-		},
-		allListItems() {
-			return Object.entries(this.addons)
-				.map(([category, addons]) => ({
-					category,
-					items: addons.map((a) => ({
-						key: String(a.id),
-						primary: a.name,
-						secondary: a.last_updated
-							? this.$root.formatDate(a.last_updated)
-							: this.$root.lang().review.addon.titles.unknown_update,
-					})),
-				}))
-				.reduce((acc, cur) => {
-					acc[cur.category] = cur.items;
-					return acc;
-				}, {});
-		},
-		selectedListItems() {
-			return this.allListItems[this.status];
-		},
-		selectedAddon() {
-			return this.addons[this.status].find((a) => a.id === this.selectedAddonId);
 		},
 	},
 	watch: {
-		"$route.query": {
-			handler(params, prev) {
-				if (JSON.stringify(params) === JSON.stringify(prev)) return;
-				this.updateSearch();
+		// since we route updates through urls, query params are used as the single source of truth
+		"$route.query.status": {
+			handler(n) {
+				if (n !== undefined && Object.keys(this.addons).includes(n)) this.status = n;
+				// if status is malformed or doesn't exist, always add it
+				else this.$router.push({ query: { ...this.$route.query, status: this.status } });
 			},
-			deep: true,
 			immediate: true,
 		},
-	},
-	created() {
-		// list links rely on status already being in query params
-		if (!this.$route.query.status)
-			this.$router.push({ query: { ...this.$route.query, status: this.status } });
-		this.updateSearch();
 	},
 	mounted() {
 		this.pageStyles = generatePageStyles(this.pageColor);
