@@ -16,6 +16,7 @@
 			:autofocus="!$vuetify.breakpoint.mobile"
 			:color="color"
 			required
+			counter
 			:placeholder="$root.lang().addons.reason_modal.placeholder"
 		/>
 	</modal-form>
