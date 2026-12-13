@@ -29,6 +29,7 @@
 							</v-btn>
 							<a
 								v-for="(author, i) in value"
+								:key="author.id"
 								:href="`https://faithfulpack.net/user/${author.id}`"
 								target="_blank"
 								rel="noopener noreferrer"
