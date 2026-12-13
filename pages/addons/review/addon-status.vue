@@ -1,15 +1,12 @@
 <template>
-	<!-- cut vertical padding if there's no review reason and it's just a title -->
+	<!-- overflow wraps buttons to bottom right with text above, no reason cuts top/bottom padding -->
 	<v-card-text
-		class="d-flex flex-column align-start justify-space-between flex-sm-row ga-4"
-		:class="{ 'py-2': !hasReason }"
+		class="d-flex align-center"
+		:class="[wrapButtons ? 'flex-column ga-2' : 'ga-4', !hasReason && 'py-2']"
 	>
-		<!-- align to top if there's a long reason (looks less lopsided with the buttons on the side) -->
-		<div class="align-self-start" :class="{ 'align-self-sm-center': !longReason }">
-			<h2 class="uppercase text--primary">
-				{{ title.replace("%s", username) }}
-			</h2>
-			<!-- use more compact layout without space between title/description with short reasons -->
+		<div :class="{ 'align-self-start': wrapButtons }">
+			<h2 class="uppercase text--primary">{{ title.replace("%s", username) }}</h2>
+			<!-- remove gap between title and description if it's like two words -->
 			<p
 				v-if="hasReason"
 				class="text--secondary text-pre-line mb-0"
@@ -19,11 +16,8 @@
 				<i v-else>{{ $root.lang().review.addon.labels.no_reason }}</i>
 			</p>
 		</div>
-		<!-- switch to columns if the reason is too long to fit nicely on the left -->
-		<div
-			class="d-flex flex-wrap flex-sm-nowrap justify-end align-self-end align-self-sm-center ga-2"
-			:class="{ 'flex-sm-column': longReason }"
-		>
+		<v-spacer />
+		<v-card-actions class="form-actions flex-sm-nowrap" :class="{ 'align-self-end': wrapButtons }">
 			<v-btn
 				v-for="button in buttons"
 				:key="button.status"
@@ -34,12 +28,12 @@
 			>
 				{{ $root.lang().global.btn[button.label] }}
 			</v-btn>
-		</div>
+		</v-card-actions>
 	</v-card-text>
 </template>
 
 <script>
-const LONG_REASON_THRESHOLD = 150;
+const LONG_REASON_THRESHOLD = 160;
 
 export default {
 	name: "addon-status",
@@ -83,6 +77,12 @@ export default {
 		hasReason() {
 			return this.status !== "approved";
 		},
+		longReason() {
+			return this.hasReason && this.reason && this.reason.length > LONG_REASON_THRESHOLD;
+		},
+		wrapButtons() {
+			return this.$vuetify.breakpoint.smAndDown || this.longReason;
+		},
 		reason() {
 			return this.addon.approval?.reason;
 		},
@@ -105,9 +105,6 @@ export default {
 					return this.$root.lang().review.addon.labels.archived_by;
 			}
 			return this.$root.lang().review.addon.labels.unknown_status.replace("%s", this.status);
-		},
-		longReason() {
-			return this.hasReason && this.reason && this.reason.length > LONG_REASON_THRESHOLD;
 		},
 	},
 };

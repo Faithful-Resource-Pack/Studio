@@ -29,7 +29,7 @@
 				<v-divider class="my-4" />
 				<addon-status
 					v-if="addon"
-					class="ma-n4"
+					class="pa-0"
 					:addon="addon"
 					:authors="authors"
 					@review="(status) => $emit('review', addon.id, status)"
