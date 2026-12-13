@@ -1,10 +1,20 @@
 <template>
-	<v-card-text class="d-flex flex-column align-center justify-space-between flex-sm-row ga-4">
-		<div class="align-self-start align-self-sm-center">
+	<!-- cut vertical padding if there's no review reason and it's just a title -->
+	<v-card-text
+		class="d-flex flex-column align-start justify-space-between flex-sm-row ga-4"
+		:class="{ 'py-2': !hasReason }"
+	>
+		<!-- align to top if there's a long reason (looks less lopsided with the buttons on the side) -->
+		<div class="align-self-start" :class="{ 'align-self-sm-center': !longReason }">
 			<h2 class="uppercase text--primary">
 				{{ title.replace("%s", username) }}
 			</h2>
-			<p v-if="status !== 'approved'" class="text--secondary text-pre-line mt-2 mb-0">
+			<!-- use more compact layout without space between title/description with short reasons -->
+			<p
+				v-if="hasReason"
+				class="text--secondary text-pre-line mb-0"
+				:class="{ 'mt-2': longReason }"
+			>
 				<template v-if="reason">{{ reason }}</template>
 				<i v-else>{{ $root.lang().review.addon.labels.no_reason }}</i>
 			</p>
@@ -29,6 +39,8 @@
 </template>
 
 <script>
+const LONG_REASON_THRESHOLD = 150;
+
 export default {
 	name: "addon-status",
 	props: {
@@ -68,6 +80,9 @@ export default {
 		status() {
 			return this.addon.approval?.status;
 		},
+		hasReason() {
+			return this.status !== "approved";
+		},
 		reason() {
 			return this.addon.approval?.reason;
 		},
@@ -92,8 +107,7 @@ export default {
 			return this.$root.lang().review.addon.labels.unknown_status.replace("%s", this.status);
 		},
 		longReason() {
-			if (this.status === "approved") return false;
-			return this.reason?.length > 150;
+			return this.hasReason && this.reason && this.reason.length > LONG_REASON_THRESHOLD;
 		},
 	},
 };
