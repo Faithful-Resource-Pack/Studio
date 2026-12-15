@@ -47,7 +47,7 @@
 						:aspect-ratio="16 / 9"
 						@fullscreen="openHeader"
 					/>
-					<v-skeleton-loader v-else type="image" />
+					<v-skeleton-loader v-else type="image" class="widescreen-skeleton-image" />
 				</v-col>
 				<v-col cols="12" sm="4">
 					<h2 class="uppercase text--primary">
