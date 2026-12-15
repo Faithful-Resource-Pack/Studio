@@ -201,7 +201,7 @@ export default {
 			// straight up doesn't exist
 			if (!addon.approval || !addon.approval.author) return "Herobrine";
 			const author = this.authors.find((c) => c.id === addon.approval.author);
-			if (author.username) return author.username;
+			if (author?.username) return author.username;
 			return `${this.$root.lang().database.anonymous} (${addon.approval.author})`;
 		},
 	},
