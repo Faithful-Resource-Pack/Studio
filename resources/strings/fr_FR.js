@@ -67,7 +67,7 @@ export default {
 			approve: "Approuver",
 			archive: "Archiver",
 			load_more: "Charger plus",
-			reset: "Réinitialiser le formulaire",
+			reset: "Réinitialiser",
 			report: "Signaler",
 			publish: "Publier",
 			save_draft: "Enregistrer comme brouillon",

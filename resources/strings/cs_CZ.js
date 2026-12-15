@@ -67,7 +67,7 @@ export default {
 			approve: "Schválit",
 			archive: "Archivovat",
 			load_more: "Načíst více",
-			reset: "Resetovat formulář",
+			reset: "Resetovat",
 			report: "Nahlásit",
 			publish: "Zveřejnit",
 			save_draft: "Uložit jako koncept",

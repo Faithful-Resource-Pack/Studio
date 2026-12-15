@@ -68,7 +68,7 @@ export default {
 			approve: "Approve",
 			archive: "Archive",
 			load_more: "Load more",
-			reset: "Reset form",
+			reset: "Reset",
 			report: "Report",
 			publish: "Publish",
 			save_draft: "Save as draft",

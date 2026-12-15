@@ -59,7 +59,7 @@ export default {
 			approve: "Genehmigen",
 			archive: "Archivieren",
 			load_more: "Mehr laden",
-			reset: "Formular zurücksetzen",
+			reset: "Zurücksetzen",
 			confirm: "Bestätigen",
 			publish: "Veröffentlichen",
 			save_draft: "Als Entwurf speichern",
