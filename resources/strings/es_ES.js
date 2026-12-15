@@ -213,7 +213,7 @@ export default {
 				},
 			},
 		},
-		privacy: {
+		account: {
 			anonymous: {
 				label: "Anónimo",
 				hint: "Desactiva tu página de perfil y oculta tu nombre de usuario y tu skin de Minecraft en la galería de texturas. Tu nombre de usuario aún se podrá ver en los envíos de texturas para darte crédito, pero no aparecerá en ningún otro lugar.",

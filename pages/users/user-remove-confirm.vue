@@ -9,6 +9,7 @@
 	>
 		<v-sheet style="position: sticky; top: 0px; z-index: 998">
 			<v-alert type="warning" outlined dense>{{ $root.lang().profile.delete.warning }}</v-alert>
+			<p v-if="profile" class="text--secondary">{{ $root.lang().profile.delete.description }}</p>
 			<v-list-item class="px-0">
 				<a
 					:href="`https://faithfulpack.net/user/${data.id}`"

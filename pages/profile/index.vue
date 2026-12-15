@@ -20,32 +20,26 @@
 			<h2 class="text-h5 mb-3 mt-6">{{ $root.lang().profile.social.title }}</h2>
 			<social-section v-model="localUser" :validate="validate" />
 
-			<h2 class="text-h5 mb-3 mt-6">{{ $root.lang().profile.privacy.title }}</h2>
-			<v-checkbox v-model="localUser.anonymous" class="extended-checkbox" hide-details>
-				<template #label>
-					<p class="text--primary mb-2">
-						{{ $root.lang().profile.privacy.anonymous.label }}
-					</p>
-					<p class="my-0">{{ $root.lang().profile.privacy.anonymous.hint }}</p>
-				</template>
-			</v-checkbox>
+			<h2 class="text-h5 mb-3 mt-6">{{ $root.lang().profile.account.title }}</h2>
+			<account-section v-model="localUser" :validate="validate" />
 
-			<v-card-actions class="form-actions mt-5">
-				<v-btn text color="error darken-1" @click="openDeleteModal">
-					{{ $root.lang().profile.delete.btn }}
+			<v-divider class="my-3" />
+
+			<v-card-actions class="form-actions">
+				<v-btn text color="error darken-1" :disabled="!isEdited" @click="reset">
+					{{ $root.lang().global.btn.reset }}
 				</v-btn>
-				<v-btn text color="darken-1" :loading="sending" :disabled="!canSubmit" @click="send">
+				<v-btn
+					text
+					color="darken-1"
+					:loading="sending"
+					:disabled="!isEdited || !canSubmit"
+					@click="send"
+				>
 					{{ $root.lang().global.btn.save }}
 				</v-btn>
 			</v-card-actions>
 		</v-card>
-
-		<user-remove-confirm
-			v-model="deleteModalOpen"
-			:data="localUser"
-			profile
-			@close="deleteClosed"
-		/>
 	</v-container>
 </template>
 
@@ -54,20 +48,20 @@ import axios from "axios";
 
 import GeneralSection from "./general-section.vue";
 import SocialSection from "./social-section.vue";
-import UserRemoveConfirm from "../users/user-remove-confirm.vue";
+import AccountSection from "./account-section.vue";
 
 export default {
 	name: "profile-page",
 	components: {
 		GeneralSection,
 		SocialSection,
-		UserRemoveConfirm,
+		AccountSection,
 	},
 	data() {
 		return {
+			backupUser: {},
 			localUser: {},
 			validationObject: {},
-			deleteModalOpen: false,
 			sending: false,
 		};
 	},
@@ -80,6 +74,9 @@ export default {
 				this.$set(this.validationObject, scope, value);
 
 			return value || msg.toString();
+		},
+		reset() {
+			this.localUser = structuredClone(this.backupUser);
 		},
 		send() {
 			this.sending = true;
@@ -102,17 +99,7 @@ export default {
 					this.sending = false;
 				});
 		},
-		openDeleteModal() {
-			this.deleteModalOpen = true;
-		},
-		deleteClosed(success = false) {
-			// user deleted, sign them out and put them on the dashboard
-			if (success) {
-				this.$router.push({ path: "dashboard" });
-				this.$root.auth.logout();
-			}
-		},
-		getUserInfo() {
+		async getUserInfo() {
 			if (!this.$root.isLoggedIn) return;
 
 			// use cached version to speed up loading (first things on page)
@@ -120,21 +107,22 @@ export default {
 			this.localUser.uuid = this.$root.user.uuid;
 			this.localUser.anonymous = this.$root.user.anonymous;
 
-			axios
-				.get(`${this.$root.apiURL}/users/profile/`, this.$root.apiOptions)
-				.then((res) => {
-					this.localUser = res.data;
+			try {
+				const user = (await axios.get(`${this.$root.apiURL}/users/profile/`, this.$root.apiOptions))
+					.data;
 
-					// validation fix if new user or empty user
-					this.localUser.uuid ||= "";
-					this.localUser.username ||= "";
-					this.localUser.bio ||= "";
-					this.localUser.media ||= [];
-				})
-				.catch((err) => {
-					console.error(err);
-					this.$root.showSnackbar(err, "error");
-				});
+				// validation fix if new user or empty user
+				user.username ||= "";
+				user.uuid ||= "";
+				user.bio ||= "";
+				user.media ||= [];
+
+				this.localUser = user;
+				this.backupUser = structuredClone(user);
+			} catch (err) {
+				console.error(err);
+				this.$root.showSnackbar(err, "error");
+			}
 		},
 		update() {
 			// prevents issues when deleting account
@@ -149,6 +137,10 @@ export default {
 					delete m.key;
 					return m;
 				});
+		},
+		// not the most robust solution (relies on key order being the same) but it works
+		isEdited() {
+			return JSON.stringify(this.backupUser) !== JSON.stringify(this.localUser);
 		},
 		canSubmit() {
 			// media handled separately since there's multiple

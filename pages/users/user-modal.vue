@@ -69,10 +69,16 @@
 				clearable
 			>
 				<template #label>
-					<p class="text--primary mb-2">
-						{{ $root.lang().database.users.modal.anonymous }}
-					</p>
-					<p>{{ $root.lang().profile.privacy.anonymous.hint }}</p>
+					<v-list-item class="px-0">
+						<v-list-item-content class="py-0">
+							<v-list-item-title>
+								{{ $root.lang().profile.account.anonymous.label }}
+							</v-list-item-title>
+							<v-list-item-subtitle>
+								{{ $root.lang().profile.account.anonymous.hint }}
+							</v-list-item-subtitle>
+						</v-list-item-content>
+					</v-list-item>
 				</template>
 			</v-checkbox>
 		</v-form>

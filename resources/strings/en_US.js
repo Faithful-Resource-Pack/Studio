@@ -228,15 +228,32 @@ export default {
 				},
 			},
 		},
-		privacy: {
-			title: "Privacy",
+		account: {
+			title: "Account",
 			anonymous: {
 				label: "Anonymous",
 				hint: "Disables profile page and hides username and Minecraft skin in the texture gallery. Username will still be accessible in texture submissions for crediting purposes, but won't appear anywhere else.",
 			},
 		},
+		transfer: {
+			title: "Transfer account",
+			description:
+				"Transfers your contributions and add-ons to a new Faithful account. Once complete, your current account will be removed and cannot be logged into anymore.",
+			btn: "Transfer account",
+			warning: "This process is irreversible!",
+			new_account: {
+				label: "New account's Discord ID",
+				hint: "Enable Developer Mode and right click on your profile to get your Discord ID",
+				rules: {
+					exists: "Faithful account cannot already exist.",
+					self: "New account must be different from your current account",
+				},
+			},
+		},
 		delete: {
 			title: "Delete account",
+			description:
+				"Permanently removes your profile information, deletes or transfers your add-ons to other users, and anonymizes your contributions. You can create a new account later with the same Discord account, but your account information and add-ons will not be restored.",
 			btn: "Delete account",
 			warning: "This process is irreversible!",
 			addons: {

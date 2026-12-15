@@ -193,7 +193,7 @@ export default {
 				},
 			},
 		},
-		privacy: {
+		account: {
 			anonymous: {
 				label: "Anonym",
 				hint: "Deaktiviert die Profilseite und versteckt den Benutzernamen und Minecraft Skin in der Textur-Galerie. Der Benutzername wird in Textur Einsendungen zwecks Urhebernennung weiterhin zugänglich sein, wird aber nirgendwo anders erscheinen.",
