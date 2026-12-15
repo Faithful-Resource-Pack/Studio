@@ -1,5 +1,5 @@
 <template>
-	<v-form lazy-validation>
+	<div>
 		<v-checkbox v-model="localUser.anonymous" class="extended-checkbox mb-6" hide-details>
 			<template #label>
 				<v-list-item class="px-0">
@@ -26,7 +26,12 @@
 				</v-list-item-subtitle>
 			</v-list-item-content>
 			<v-list-item-action class="align-self-end">
-				<v-btn outlined color="error darken-1" @click="openTransferModal">
+				<v-btn
+					outlined
+					color="error darken-1"
+					:loading="transferLoading"
+					@click="openTransferModal"
+				>
 					<v-icon left>mdi-swap-horizontal</v-icon>
 					{{ $root.lang().profile.transfer.btn }}
 				</v-btn>
@@ -42,22 +47,27 @@
 				</v-list-item-subtitle>
 			</v-list-item-content>
 			<v-list-item-action class="align-self-end">
-				<v-btn outlined color="error darken-1" @click="openDeleteModal">
+				<v-btn outlined color="error darken-1" :loading="deleteLoading" @click="openDeleteModal">
 					<v-icon left>mdi-delete</v-icon>
 					{{ $root.lang().profile.delete.btn }}
 				</v-btn>
 			</v-list-item-action>
 		</v-list-item>
 
-		<user-transfer-confirm v-model="transferModalOpen" :data="localUser" />
+		<user-transfer-confirm
+			v-model="transferModalOpen"
+			:data="localUser"
+			:loading.sync="transferLoading"
+		/>
 
 		<user-remove-confirm
 			v-model="deleteModalOpen"
 			:data="localUser"
+			:loading.sync="deleteLoading"
 			profile
 			@close="deleteClosed"
 		/>
-	</v-form>
+	</div>
 </template>
 
 <script>
@@ -85,7 +95,9 @@ export default {
 		return {
 			localUser: {},
 			transferModalOpen: false,
+			transferLoading: false,
 			deleteModalOpen: false,
+			deleteLoading: false,
 		};
 	},
 	methods: {
@@ -101,7 +113,7 @@ export default {
 		},
 		openTransferModal() {
 			this.transferModalOpen = true;
-		}
+		},
 	},
 	watch: {
 		value(newValue) {

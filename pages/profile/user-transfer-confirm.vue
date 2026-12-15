@@ -4,7 +4,6 @@
 		danger
 		:title="$root.lang().profile.transfer.title"
 		:disabled="!isNewUserValid"
-		@close="$emit('close', false)"
 		@submit="transferUser"
 	>
 		<v-alert type="warning" outlined dense>{{ $root.lang().profile.transfer.warning }}</v-alert>
@@ -38,7 +37,7 @@ export default {
 			required: true,
 		},
 	},
-	emits: ["input", "close"],
+	emits: ["input", "update:loading"],
 	data() {
 		return {
 			users: [],
@@ -56,6 +55,8 @@ export default {
 	methods: {
 		transferUser() {
 			if (!this.isNewUserValid) return;
+
+			this.$emit("update:loading", true);
 
 			const newID = this.newUser;
 			const data = structuredClone(this.data);
@@ -75,7 +76,8 @@ export default {
 				.then(() => {
 					this.$router.push({ path: "dashboard" });
 					this.$root.auth.logout();
-				});
+				})
+				.finally(() => this.$emit("update:loading", false));
 		},
 	},
 	computed: {

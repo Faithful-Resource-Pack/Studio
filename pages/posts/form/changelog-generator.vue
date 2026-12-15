@@ -101,9 +101,6 @@ export default {
 		highlighter(code) {
 			return Prism.highlight(code, Prism.languages.js, "json");
 		},
-		closeModal() {
-			this.modalOpen = false;
-		},
 		copyData() {
 			navigator.clipboard.writeText(this.outputData);
 			this.$root.showSnackbar(this.$root.lang().database.textures.modal.copy_json_data, "success");

@@ -79,7 +79,7 @@ export default {
 			default: false,
 		},
 	},
-	emits: ["input", "close"],
+	emits: ["input", "close", "update:loading"],
 	data() {
 		return {
 			modalOpen: false,
@@ -90,12 +90,14 @@ export default {
 	},
 	methods: {
 		deleteUser() {
+			this.$emit("update:loading", true);
 			this.$root
 				.wrapSnackbar(
 					// apiOptions works for self-deletion as well
 					axios.delete(`${this.$root.apiURL}/users/${this.data.id}`, this.$root.apiOptions),
 				)
-				.then(() => this.$emit("close", true));
+				.then(() => this.$emit("close", true))
+				.finally(() => this.$emit("update:loading", false));
 		},
 		getAddons() {
 			axios

@@ -13,6 +13,7 @@
 				{{ $root.lang().profile.public_profile }}
 			</v-btn>
 		</div>
+		<!-- easy to move each section into tabs/separate cards if needed -->
 		<v-card class="main-container mb-2 pa-4">
 			<h2 class="text-h5 mb-3">{{ $root.lang().profile.general.title }}</h2>
 			<general-section v-model="localUser" :validate="validate" />
