@@ -199,10 +199,10 @@ export default {
 		},
 		addonReviewer(addon) {
 			// straight up doesn't exist
-			if (!addon.approval || !addon.approval.author) return "Herobrine";
-			const author = this.authors.find((c) => c.id === addon.approval.author);
-			if (author?.username) return author.username;
-			return `${this.$root.lang().database.anonymous} (${addon.approval.author})`;
+			if (!addon.approval || !addon.approval.reviewer) return "Herobrine";
+			const reviewer = this.authors.find((c) => c.id === addon.approval.reviewer);
+			if (reviewer?.username) return reviewer.username;
+			return `${this.$root.lang().database.anonymous} (${addon.approval.reviewer})`;
 		},
 	},
 	computed: {

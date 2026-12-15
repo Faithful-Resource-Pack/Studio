@@ -88,10 +88,10 @@ export default {
 		},
 		username() {
 			// straight up doesn't exist
-			if (!this.addon.approval || !this.addon.approval.author) return "Herobrine";
-			const author = this.authors.find((c) => c.id === this.addon.approval.author);
-			if (author?.username) return author.username;
-			return `${this.$root.lang().database.anonymous} (${this.addon.approval.author})`;
+			if (!this.addon.approval || !this.addon.approval.reviewer) return "Herobrine";
+			const reviewer = this.authors.find((c) => c.id === this.addon.approval.reviewer);
+			if (reviewer?.username) return reviewer.username;
+			return `${this.$root.lang().database.anonymous} (${this.addon.approval.reviewer})`;
 		},
 		title() {
 			switch (this.status) {
