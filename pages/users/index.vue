@@ -66,7 +66,7 @@
 				</a>
 
 				<v-list-item-content>
-					<v-list-item-title class="mb-1">{{ user.username }}</v-list-item-title>
+					<v-list-item-title>{{ user.username }}</v-list-item-title>
 					<v-list-item-subtitle>{{ user.id }}</v-list-item-subtitle>
 					<v-chip-group column>
 						<!-- remove padding on top and re-add on bottom for nicer wrapping -->

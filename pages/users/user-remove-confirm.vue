@@ -23,14 +23,8 @@
 					</v-list-item-avatar>
 				</a>
 				<v-list-item-content>
-					<v-list-item-title class="mb-1">{{ data.username }}</v-list-item-title>
+					<v-list-item-title>{{ data.username }}</v-list-item-title>
 					<v-list-item-subtitle>{{ data.id }}</v-list-item-subtitle>
-					<v-chip-group column>
-						<!-- remove padding on top and re-add on bottom for nicer wrapping -->
-						<v-chip v-for="userRole in data.roles" :key="userRole" class="mt-0 mb-2" x-small>
-							{{ userRole }}
-						</v-chip>
-					</v-chip-group>
 				</v-list-item-content>
 			</v-list-item>
 			<v-divider v-if="transferredAddons.length || deletedAddons.length" class="my-5" />
