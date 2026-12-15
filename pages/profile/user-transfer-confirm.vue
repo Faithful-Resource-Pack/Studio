@@ -36,11 +36,14 @@ export default {
 			type: Object,
 			required: true,
 		},
+		users: {
+			type: Array,
+			required: true,
+		},
 	},
 	emits: ["input", "update:loading"],
 	data() {
 		return {
-			users: [],
 			modalOpen: false,
 			newUser: null,
 			rules: [
@@ -97,17 +100,6 @@ export default {
 		modalOpen(newValue) {
 			this.$emit("input", newValue);
 		},
-	},
-	created() {
-		axios
-			.get(`${this.$root.apiURL}/users/names`, this.$root.apiOptions)
-			.then((res) => {
-				this.users = res.data;
-			})
-			.catch((err) => {
-				console.error(err);
-				this.$root.showSnackbar(err, "error");
-			});
 	},
 };
 </script>

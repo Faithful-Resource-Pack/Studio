@@ -58,6 +58,7 @@
 			v-model="transferModalOpen"
 			:data="localUser"
 			:loading.sync="transferLoading"
+			:users="users"
 		/>
 
 		<user-remove-confirm
@@ -87,6 +88,10 @@ export default {
 		},
 		validate: {
 			type: Function,
+			required: true,
+		},
+		users: {
+			type: Array,
 			required: true,
 		},
 	},

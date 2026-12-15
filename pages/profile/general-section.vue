@@ -29,7 +29,7 @@
 					v-model="localUser.uuid"
 					placeholder="aaabbbcc-ddee-1122-3344-zzz555aadd33"
 					:rules="uuidRules"
-					:counter="uuidMaxLength"
+					:counter="uuidLength"
 					clearable
 					:label="$root.lang().profile.general.uuid.label"
 					:hint="$root.lang().profile.general.uuid.hint"
@@ -51,6 +51,10 @@ export default {
 			type: Function,
 			required: true,
 		},
+		users: {
+			type: Array,
+			required: true,
+		},
 	},
 	emits: ["input"],
 	data() {
@@ -59,7 +63,7 @@ export default {
 			usernameMinLength: 2,
 			usernameMaxLength: 24,
 			bioMaxLength: 160,
-			uuidMaxLength: 36,
+			uuidLength: 36,
 			usernameRules: [
 				(u) =>
 					this.validate(
@@ -77,6 +81,18 @@ export default {
 							.lang()
 							.profile.general.username.rules.max.replace("%d", this.usernameMaxLength),
 					),
+				(u) =>
+					this.validate(
+						"username:unique",
+						u &&
+							this.users.every(
+								(user) =>
+									// fix user not being able to set back to previous username
+									user.id === this.$root.user.id ||
+									user.username?.toLowerCase() !== u.toLowerCase(),
+							),
+						this.$root.lang().profile.general.username.rules.unique,
+					),
 			],
 			bioRules: [
 				(b) =>
@@ -90,7 +106,7 @@ export default {
 				(u) =>
 					this.validate(
 						"uuid:length",
-						(u && u.length === this.uuidMaxLength) || !u,
+						(u && u.length === this.uuidLength) || !u,
 						this.$root.lang().profile.general.uuid.rules.length,
 					),
 			],
@@ -103,7 +119,7 @@ export default {
 				: "https://vzge.me/full/256";
 
 			const user =
-				this.localUser.uuid && this.localUser.uuid.length === this.uuidMaxLength
+				this.localUser.uuid && this.localUser.uuid.length === this.uuidLength
 					? this.localUser.uuid
 					: "X-Steve";
 			return `${base}/${user}`;

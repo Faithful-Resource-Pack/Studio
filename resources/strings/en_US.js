@@ -191,6 +191,7 @@ export default {
 				rules: {
 					min: "Username must be longer than %d characters",
 					max: "Username must be fewer than %d characters",
+					unique: "Username must be unique",
 				},
 			},
 			bio: {

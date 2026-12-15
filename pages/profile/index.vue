@@ -16,13 +16,13 @@
 		<!-- easy to move each section into tabs/separate cards if needed -->
 		<v-card class="main-container mb-2 pa-4">
 			<h2 class="text-h5 mb-3">{{ $root.lang().profile.general.title }}</h2>
-			<general-section v-model="localUser" :validate="validate" />
+			<general-section v-model="localUser" :validate="validate" :users="users" />
 
 			<h2 class="text-h5 mb-3 mt-6">{{ $root.lang().profile.social.title }}</h2>
 			<social-section v-model="localUser" :validate="validate" />
 
 			<h2 class="text-h5 mb-3 mt-6">{{ $root.lang().profile.account.title }}</h2>
-			<account-section v-model="localUser" :validate="validate" />
+			<account-section v-model="localUser" :validate="validate" :users="users" />
 
 			<v-divider class="my-3" />
 
@@ -60,6 +60,7 @@ export default {
 	},
 	data() {
 		return {
+			users: [],
 			backupUser: {},
 			localUser: {},
 			validationObject: {},
@@ -152,6 +153,16 @@ export default {
 		},
 	},
 	created() {
+		axios
+			.get(`${this.$root.apiURL}/users/names`, this.$root.apiOptions)
+			.then((res) => {
+				this.users = res.data;
+			})
+			.catch((err) => {
+				console.error(err);
+				this.$root.showSnackbar(err, "error");
+			});
+
 		this.$root.auth.addChangeListener(() => this.update());
 		this.update();
 	},
