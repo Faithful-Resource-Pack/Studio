@@ -238,7 +238,6 @@ export default {
 				},
 			},
 		},
-		save_changes: "Uložit změny",
 		delete: {
 			title: "Smazání účtu",
 			btn: "Smazat účet",

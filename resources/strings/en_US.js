@@ -235,7 +235,6 @@ export default {
 				hint: "Disables profile page and hides username and Minecraft skin in the texture gallery. Username will still be accessible in texture submissions for crediting purposes, but won't appear anywhere else.",
 			},
 		},
-		save_changes: "Save changes",
 		delete: {
 			title: "Delete account",
 			btn: "Delete account",

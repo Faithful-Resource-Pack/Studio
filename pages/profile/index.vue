@@ -35,7 +35,7 @@
 					{{ $root.lang().profile.delete.btn }}
 				</v-btn>
 				<v-btn text color="darken-1" :loading="sending" :disabled="!canSubmit" @click="send">
-					{{ $root.lang().profile.save_changes }}
+					{{ $root.lang().global.btn.save }}
 				</v-btn>
 			</v-card-actions>
 		</v-card>

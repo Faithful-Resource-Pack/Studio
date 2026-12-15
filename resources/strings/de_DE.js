@@ -217,7 +217,6 @@ export default {
 				},
 			},
 		},
-		save_changes: "Änderungen speichern",
 		delete: {
 			title: "Konto löschen",
 			btn: "Konto löschen",

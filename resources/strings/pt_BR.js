@@ -238,7 +238,6 @@ export default {
 				},
 			},
 		},
-		save_changes: "Salvar mudanças",
 		delete: {
 			title: "Excluir conta",
 			btn: "Excluir conta",

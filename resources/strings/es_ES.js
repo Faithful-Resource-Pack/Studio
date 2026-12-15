@@ -238,7 +238,6 @@ export default {
 				},
 			},
 		},
-		save_changes: "Guardar los cambios",
 		delete: {
 			title: "Eliminar cuenta",
 			btn: "Eliminar cuenta",
