@@ -12,50 +12,42 @@
 		v-bind="$attrs"
 	>
 		<!-- SELECTED THINGY -->
-		<template #selection="data">
+		<template #selection="{ item, index, selected, disabled, attrs }">
 			<v-chip
-				v-if="!limit || data.index < limit"
-				:key="data.item.id"
-				:input-value="data.selected"
-				:disabled="data.disabled"
+				v-if="!limit || index < limit"
+				:key="item.id"
+				:input-value="selected"
+				:disabled="disabled"
 				close
-				v-bind="data.attrs"
-				@click:close="remove(data.item.id)"
+				v-bind="attrs"
+				@click:close="remove(item.id)"
 			>
-				<v-avatar class="white--text" :class="{ [color]: !data.item.uuid }" left>
+				<v-avatar class="white--text" :class="{ [color]: !item.uuid }" left>
 					<v-img
-						v-if="data.item.uuid"
+						v-if="item.uuid"
 						eager
-						:src="`https://vzge.me/face/24/${data.item.uuid}`"
-						:alt="getAvatarLetter(data.item)"
+						:src="`https://vzge.me/face/24/${item.uuid}`"
+						:alt="getAvatarLetter(item)"
 					/>
-					<template v-else>{{ getAvatarLetter(data.item) }}</template>
+					<template v-else>{{ getAvatarLetter(item) }}</template>
 				</v-avatar>
-				{{ data.item.username || data.item.id }}
+				{{ item.username || item.id }}
 			</v-chip>
-			<span v-else-if="!limit || data.index == limit">
-				{{ "+ " + String(content.length - limit) }}
-			</span>
+			<span v-else-if="!limit || index == limit">+ {{ content.length - limit }}</span>
 		</template>
 		<!-- LIST ITEM PART -->
-		<template #item="data">
-			<v-list-item-content v-if="typeof data.item === 'string'">
-				{{ data.item }}
-			</v-list-item-content>
+		<template #item="{ item }">
+			<v-list-item-content v-if="item === 'string'">{{ item }}</v-list-item-content>
 			<template v-else>
 				<v-list-item-content>
-					<v-list-item-title>
-						{{ formatTitle(data.item) }}
-					</v-list-item-title>
-					<v-list-item-subtitle v-if="data.item.contributions">
-						{{ formatSubtitle(data.item) }}
+					<v-list-item-title>{{ formatTitle(item) }}</v-list-item-title>
+					<v-list-item-subtitle v-if="item.contributions">
+						{{ formatSubtitle(item) }}
 					</v-list-item-subtitle>
 				</v-list-item-content>
-				<v-list-item-avatar :style="{ background: data.item.uuid ? 'transparent' : '#4e4e4e' }">
-					<template v-if="data.item.uuid">
-						<v-img eager :src="`https://vzge.me/head/48/${data.item.uuid}`" />
-					</template>
-					<span v-else class="white--text">{{ getAvatarLetter(data.item) }}</span>
+				<v-list-item-avatar :style="{ background: item.uuid ? 'transparent' : '#4e4e4e' }">
+					<v-img v-if="item.uuid" eager :src="`https://vzge.me/head/48/${item.uuid}`" />
+					<span v-else class="white--text">{{ getAvatarLetter(item) }}</span>
 				</v-list-item-avatar>
 			</template>
 		</template>
