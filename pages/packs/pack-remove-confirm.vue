@@ -6,7 +6,7 @@
 		@close="$emit('close')"
 		@submit="deletePack"
 	>
-		<v-alert v-if="contributions.length" type="warning" outlined dense>
+		<v-alert v-if="contributions.length" type="warning" text dense icon="mdi-alert-circle-outline">
 			{{
 				$root.lang().database.packs.submissions.delete_warning.replace("%d", contributions.length)
 			}}

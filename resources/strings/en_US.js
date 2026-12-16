@@ -357,7 +357,8 @@ export default {
 			loading_addon: "Loading add-on…",
 			no_submissions: "You don't have any submitted add-ons!",
 			go_to_addon: "View public add-on listing",
-			rules: "Make sure to read the add-on rules before submitting",
+			rules: "Make sure to read the add-on rules before submitting!",
+			view_rules: "View add-on rules",
 			title: "General",
 			name: {
 				label: "Add-on name",

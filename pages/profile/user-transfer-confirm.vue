@@ -6,7 +6,9 @@
 		:disabled="!isNewUserValid"
 		@submit="transferUser"
 	>
-		<v-alert type="warning" outlined dense>{{ $root.lang().profile.transfer.warning }}</v-alert>
+		<v-alert type="warning" text dense icon="mdi-alert-circle-outline">
+			{{ $root.lang().profile.transfer.warning }}
+		</v-alert>
 		<p>{{ $root.lang().profile.transfer.description }}</p>
 		<v-text-field
 			v-model="newUser"

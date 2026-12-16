@@ -25,7 +25,7 @@
 			/>
 
 			<div class="flex-grow-1 pa-2">
-				<v-alert v-if="isIgnored" type="info" color="secondary">
+				<v-alert v-if="isIgnored" type="info" text color="primary" icon="mdi-information-outline">
 					{{ $root.lang().gallery.modal.ignored }}
 				</v-alert>
 				<v-tabs id="info-tabs" v-model="selectedTab" :show-arrows="false">

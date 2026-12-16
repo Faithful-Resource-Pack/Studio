@@ -9,7 +9,7 @@
 		@submit="send"
 	>
 		<p>{{ $root.lang().database.versions.modal.example }}</p>
-		<v-alert type="warning" outlined dense>
+		<v-alert type="warning" text dense icon="mdi-alert-circle-outline">
 			{{ $root.lang().database.versions.modal.warning }}
 		</v-alert>
 		<v-form ref="form" class="pt-2">

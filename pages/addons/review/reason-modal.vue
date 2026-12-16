@@ -7,7 +7,7 @@
 		@close="interacted(false)"
 		@submit="interacted(true)"
 	>
-		<v-alert type="warning" outlined dense>
+		<v-alert type="warning" text dense icon="mdi-alert-circle-outline">
 			{{ $root.lang().addons.reason_modal.warning }}
 		</v-alert>
 		<p>{{ $root.lang().addons.reason_modal.description_reviewer }}</p>

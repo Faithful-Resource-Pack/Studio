@@ -1,8 +1,8 @@
 <template>
 	<!-- overflow wraps buttons to bottom right with text above, no reason cuts top/bottom padding -->
 	<v-card-text
-		class="d-flex align-center"
-		:class="[wrapButtons ? 'flex-column ga-2' : 'ga-4', !hasReason && 'py-2']"
+		class="d-flex align-center gx-4 gy-2"
+		:class="{ 'flex-column': wrapButtons, 'py-2': !hasReason }"
 	>
 		<div :class="{ 'align-self-start': wrapButtons }">
 			<h2 class="uppercase text--primary">{{ title.replace("%s", username) }}</h2>

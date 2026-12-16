@@ -7,7 +7,7 @@
 		@submit="deleteVersion"
 	>
 		<p>{{ description }}</p>
-		<v-alert type="warning" outlined dense>
+		<v-alert type="warning" text dense icon="mdi-alert-circle-outline">
 			{{ warning }}
 			<template v-if="data.paths">{{ $root.lang().profile.delete.warning }}</template>
 		</v-alert>

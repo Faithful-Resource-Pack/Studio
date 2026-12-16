@@ -4,18 +4,23 @@
 			{{ $root.lang().addons.general.loading_addon }}
 		</loading-page>
 		<v-form v-else ref="form" v-model="validForm" lazy-validation>
-			<a
-				href="https://docs.faithfulpack.net/pages/manuals/add-on-rules"
-				target="_blank"
-				rel="noopener noreferrer"
-			>
-				<v-alert type="warning" class="pb-4" color="orange darken-3">
-					<span style="color: inherit; text-decoration: underline">
-						{{ $root.lang().addons.general.rules }}
-					</span>
-					<v-icon small>mdi-open-in-new</v-icon>
-				</v-alert>
-			</a>
+			<v-alert type="warning" text dense icon="mdi-alert-circle-outline">
+				<div class="d-flex flex-column flex-sm-row align-center ga-2">
+					{{ $root.lang().addons.general.rules }}
+					<v-spacer />
+					<v-btn
+						outlined
+						color="warning"
+						class="align-self-end"
+						href="https://docs.faithfulpack.net/pages/manuals/add-on-rules"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<v-icon left>mdi-open-in-new</v-icon>
+						{{ $root.lang().addons.general.view_rules }}
+					</v-btn>
+				</div>
+			</v-alert>
 
 			<h2 class="text-h5">{{ $root.lang().addons.general.title }}</h2>
 			<v-row>

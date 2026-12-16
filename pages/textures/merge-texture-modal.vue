@@ -8,7 +8,7 @@
 		@close="$emit('close')"
 		@submit="send"
 	>
-		<v-alert type="warning" outlined dense>
+		<v-alert type="warning" text dense icon="mdi-alert-circle-outline">
 			{{ $root.lang().database.textures.merge_textures.warning }}
 		</v-alert>
 		<v-form ref="form" class="pt-2">

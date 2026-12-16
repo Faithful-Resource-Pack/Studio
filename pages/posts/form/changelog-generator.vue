@@ -5,7 +5,7 @@
 		:title="$root.lang().posts.changelog_generator.heading"
 		hide-actions
 	>
-		<v-alert type="warning" outlined dense>
+		<v-alert type="warning" text dense icon="mdi-alert-circle-outline">
 			<h3 v-if="categorize">{{ $root.lang().posts.changelog_generator.categorize_warning }}</h3>
 			{{ $root.lang().posts.changelog_generator.warning }}
 		</v-alert>

@@ -6,7 +6,7 @@
 		@close="$emit('close')"
 		@submit="deleteAddon"
 	>
-		<v-alert v-if="review" type="warning" outlined dense>
+		<v-alert v-if="review" type="warning" text dense icon="mdi-alert-circle-outline">
 			<h3>{{ $root.lang().addons.remove.review_title }}</h3>
 			{{ $root.lang().addons.remove.review_description }}
 		</v-alert>
