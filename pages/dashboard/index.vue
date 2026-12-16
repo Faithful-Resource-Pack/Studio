@@ -1,5 +1,5 @@
 <template>
-	<div class="dashboard-page pa-2 py-sm-4 px-sm-6">
+	<v-container class="dashboard-container">
 		<h1 class="text-h4 py-4">{{ greeting }}</h1>
 
 		<v-row class="dashboard-card-container">
@@ -19,7 +19,7 @@
 				<contribution-activity-card :colors="colors" :data="contributionStats" />
 			</v-col>
 		</v-row>
-	</div>
+	</v-container>
 </template>
 
 <script>
@@ -32,7 +32,7 @@ import ContributionActivityCard from "./contribution-activity-card.vue";
 import ContributionStatsCard from "./contribution-stats-card.vue";
 
 export default {
-	name: "dashboardPage",
+	name: "dashboard-page",
 	components: {
 		AddonCard,
 		ProfileCard,
@@ -67,6 +67,21 @@ export default {
 </script>
 
 <style lang="scss">
+@media screen and (max-width: 1904px) {
+	// no padding on midsize screens and down
+	.dashboard-container {
+		max-width: 100% !important;
+		// match padding from vuetify grid gap (no margins otherwise)
+		padding: 16px 24px;
+	}
+}
+@media screen and (max-width: 600px) {
+	// match padding of regular v-container
+	.dashboard-container {
+		padding: 12px;
+	}
+}
+
 .dashboard-card-container > * {
 	display: flex;
 	align-items: stretch;
@@ -79,11 +94,6 @@ export default {
 
 .theme--dark .dashboard-stat {
 	background: rgba(0, 0, 0, 0.2);
-}
-
-.dashboard-page #addon-card .v-card__text p,
-.dashboard-page #contribution-stats-card .v-card__text p {
-	width: 100%;
 }
 
 // custom skeleton loader tooltip styles

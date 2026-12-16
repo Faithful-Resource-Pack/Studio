@@ -1,6 +1,5 @@
 <template>
 	<dashboard-card
-		id="contribution-stats-card"
 		:title="$root.lang().dashboard.titles.contribution_stats"
 		to="/users"
 		:clickable="$root.isAdmin"

@@ -1,6 +1,5 @@
 <template>
 	<dashboard-card
-		id="addon-card"
 		:title="$root.lang().dashboard.titles.addons"
 		to="/addons/review"
 		:clickable="$root.isAdmin"

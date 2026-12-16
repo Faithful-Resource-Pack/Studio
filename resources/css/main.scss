@@ -208,7 +208,7 @@ a {
 .container, .form-container {
 	max-width: 1080px;
 }
-@media (min-width: 1904px) {
+@media screen and (min-width: 1904px) {
 	.container:not(.form-container), .dashboard-container {
 		max-width: 1440px;
 	}
