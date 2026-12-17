@@ -1,11 +1,11 @@
 <template>
-	<v-form lazy-validation>
+	<v-form lazy-validation class="mt-6">
 		<v-row
 			v-for="(socialMedia, i) in localUser.media"
 			:key="socialMedia.key"
 			class="align-baseline"
 		>
-			<v-col cols="12" sm="3">
+			<v-col cols="12" sm="3" class="py-0">
 				<v-select
 					v-model="socialMedia.type"
 					:items="mediaTypes"
@@ -13,7 +13,7 @@
 					:rules="mediaTypeRules"
 				/>
 			</v-col>
-			<v-col cols="12" sm="9">
+			<v-col cols="12" sm="9" class="py-0">
 				<v-row class="align-baseline" dense>
 					<v-col>
 						<v-text-field

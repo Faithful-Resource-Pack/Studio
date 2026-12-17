@@ -209,7 +209,7 @@
 						class="align-baseline"
 						dense
 					>
-						<v-col>
+						<v-col class="py-0">
 							<v-text-field
 								v-model="obj.links[indexLinks]"
 								clearable
@@ -218,7 +218,7 @@
 								:rules="downloadLinkRules"
 							/>
 						</v-col>
-						<v-col class="flex-grow-0 flex-shrink-0">
+						<v-col class="py-0 flex-grow-0 flex-shrink-0">
 							<v-btn
 								v-if="indexLinks === 0"
 								icon
@@ -236,7 +236,7 @@
 								<v-icon color="red lighten-1">mdi-minus</v-icon>
 							</v-btn>
 						</v-col>
-						<v-col v-if="index !== 0 && indexLinks === 0" class="flex-grow-0 flex-shrink-0">
+						<v-col v-if="index !== 0 && indexLinks === 0" class="py-0 flex-grow-0 flex-shrink-0">
 							<v-btn
 								icon
 								:title="$root.lang().addons.downloads.remove_group"

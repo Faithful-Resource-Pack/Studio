@@ -15,14 +15,14 @@
 						:key="item.key"
 						class="align-baseline"
 					>
-						<v-col cols="12" sm="4">
+						<v-col cols="12" sm="4" class="py-0">
 							<v-text-field
 								v-model="item.name"
 								:label="$root.lang().posts.download.name"
 								hide-details
 							/>
 						</v-col>
-						<v-col>
+						<v-col class="py-0">
 							<v-text-field
 								v-model="item.link"
 								:label="$root.lang().posts.download.link"
@@ -63,14 +63,14 @@
 				</v-col>
 			</template>
 			<template v-else>
-				<v-col cols="12" sm="3">
+				<v-col cols="12" sm="3" class="py-0">
 					<v-text-field
 						v-model="download.name"
 						:label="$root.lang().posts.download.name"
 						hide-details
 					/>
 				</v-col>
-				<v-col>
+				<v-col class="py-0">
 					<v-text-field
 						v-model="download.link"
 						:label="$root.lang().posts.download.link"
