@@ -5,13 +5,13 @@
 		</loading-page>
 		<v-form v-else ref="form" v-model="validForm" lazy-validation>
 			<v-alert type="warning" text dense icon="mdi-alert-circle-outline">
-				<div class="d-flex flex-column flex-sm-row align-center ga-2">
+				<div class="d-flex flex-column flex-sm-row align-center gx-2 gy-1">
 					{{ $root.lang().addons.general.rules }}
 					<v-spacer />
 					<v-btn
 						outlined
 						color="warning"
-						class="align-self-end"
+						:block="$vuetify.breakpoint.xsOnly"
 						href="https://docs.faithfulpack.net/pages/manuals/add-on-rules"
 						target="_blank"
 						rel="noopener noreferrer"
