@@ -12,8 +12,10 @@
 					{{ addon.name }}
 				</v-list-item-title>
 				<v-list-item-subtitle>
-					<v-badge dot inline :color="colors[addon.approval.status]" />
-					{{ $root.lang().review.titles[addon.approval.status] }}
+					<v-icon small left :color="colors[addon.approval.status]">
+						{{ icons[addon.approval.status] }}
+					</v-icon>
+					<span>{{ $root.lang().review.titles[addon.approval.status] }}</span>
 				</v-list-item-subtitle>
 			</v-list-item-content>
 			<v-list-item-action class="merged-actions">
@@ -53,6 +55,12 @@ export default {
 				pending: "yellow",
 				denied: "red",
 				archived: "grey",
+			},
+			icons: {
+				approved: "mdi-check-circle",
+				pending: "mdi-clock",
+				denied: "mdi-close-circle",
+				archived: "mdi-archive",
 			},
 		};
 	},
