@@ -66,7 +66,7 @@
 						<drop-zone
 							v-else
 							v-model="submittedForm.headerFile"
-							:disabled="disabledHeaderInput"
+							:uploading="uploadingHeader"
 							accept="image/jpg, image/jpeg"
 							style="height: 100%"
 							@change="updateHeader"
@@ -98,6 +98,7 @@
 			<div class="my-5">
 				<drop-zone
 					v-model="submittedForm.screenshots"
+					:uploading="uploadingScreenshot"
 					multiple
 					accept="image/jpg, image/jpeg"
 					style="height: 70px"
@@ -108,12 +109,7 @@
 				</drop-zone>
 			</div>
 
-			<image-previewer
-				deletable
-				:sources="screenSources"
-				:ids="screenIds"
-				@delete="removeScreenshot"
-			/>
+			<image-previewer deletable :sources="screenshots" @delete="removeScreenshot" />
 
 			<h2 class="text-h5 mb-3">{{ $root.lang().addons.titles.info }}</h2>
 
@@ -324,17 +320,17 @@ export default {
 			required: false,
 			default: "",
 		},
-		screenSources: {
+		uploadingHeader: {
+			type: Boolean,
+			required: false,
+			default: false,
+		},
+		screenshots: {
 			type: Array,
 			required: false,
 			default: () => [],
 		},
-		screenIds: {
-			type: Array,
-			required: false,
-			default: undefined,
-		},
-		disabledHeaderInput: {
+		uploadingScreenshot: {
 			type: Boolean,
 			required: false,
 			default: false,
@@ -560,10 +556,10 @@ export default {
 					this.$root.showSnackbar(error, "error");
 				});
 		},
-		removeScreenshot(_item, index, id) {
+		removeScreenshot(_item, index) {
 			this.screenshotDoNotVerify = true;
 			this.submittedForm.screenshots.splice(index, 1);
-			this.$emit("screenshots", undefined, index, true, id);
+			this.$emit("screenshots", undefined, index, true);
 			this.$nextTick(() => {
 				this.screenshotDoNotVerify = false;
 			});

@@ -4,8 +4,7 @@
 		<addon-form
 			addon-new
 			:submitting="submitting"
-			:screen-sources="screenSources"
-			:screen-ids="screenshotIds"
+			:screenshots="screenshotURLs"
 			@submit="handleSubmit"
 			@header="handleHeader"
 			@screenshots="handleScreenshot"
@@ -26,14 +25,14 @@ export default {
 	data() {
 		return {
 			header: undefined,
+			/** @type {File[]} */
 			screenshots: [],
-			screenshotIds: [],
 			latestScreenId: 0,
 			submitting: false,
 		};
 	},
 	computed: {
-		screenSources() {
+		screenshotURLs() {
 			return this.screenshots.map((file) => URL.createObjectURL(file));
 		},
 	},
@@ -90,34 +89,16 @@ export default {
 		handleHeader(file, remove = false) {
 			this.header = remove ? undefined : file;
 		},
-		handleScreenshot(screenshots, index, remove = false, id = undefined) {
+		handleScreenshot(screenshots, index, remove = false) {
+			if (index < 0) return;
 			if (remove) {
-				if (id !== undefined) {
-					index = this.screenshotIds.indexOf(id);
-				}
-
-				if (index < 0) return;
-
 				this.screenshots.splice(index, 1);
-				this.screenshotIds.splice(index, 1);
-				//? force variable update as slice method does only internal stuff
-				this.$set(this, "screenshots", this.screenshots);
-				this.$set(this, "screenshotIds", this.screenshotIds);
 
-				//? that will force computed screenSources to be recomputed
+				// force rerender as splice does only internal stuff
+				this.$set(this, "screenshots", this.screenshots);
 			} else {
 				const files = Array.isArray(screenshots) ? screenshots : [screenshots];
-				const number = files.length;
-
-				// First add screenshots
-				this.screenshots = [...this.screenshots, ...files];
-				// Then add the same amount of ids
-				this.screenshotIds = [
-					...this.screenshotIds,
-					...Array.from({ length: number }).map((_, i) => this.latestScreenId + i),
-				];
-
-				this.latestScreenId += number; // increase top id
+				this.screenshots.push(...files);
 			}
 		},
 	},

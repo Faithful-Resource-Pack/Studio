@@ -94,9 +94,7 @@ export default {
 			};
 
 			return this.$root
-				.wrapSnackbar(
-					axios.post(`${this.$root.apiURL}/users/profile`, data, this.$root.apiOptions),
-				)
+				.wrapSnackbar(axios.post(`${this.$root.apiURL}/users/profile`, data, this.$root.apiOptions))
 				.finally(() => {
 					this.sending = false;
 				});

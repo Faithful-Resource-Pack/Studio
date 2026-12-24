@@ -19,10 +19,10 @@
 			:loading="loading"
 			:submitting="submitting"
 			:addon-data="addonData"
-			:disabled-header-input="headerDisabled"
-			:screen-sources="screenSources"
-			:screen-ids="screenIds"
+			:uploading-header="uploadingHeader"
 			:header-source="headerSource"
+			:screenshots="screenshots"
+			:uploading-screenshot="uploadingScreenshot"
 			@submit="handleSubmit"
 			@header="handleHeader"
 			@screenshots="handleScreenshot"
@@ -63,7 +63,8 @@ export default {
 	},
 	data() {
 		return {
-			headerDisabled: false,
+			uploadingHeader: false,
+			uploadingScreenshot: false,
 			reasonModalOpen: false,
 			reasonData: undefined,
 			reasonRules: [
@@ -86,8 +87,7 @@ export default {
 			validForm: false,
 			addonData: undefined,
 			headerSource: "",
-			screenSources: [],
-			screenIds: [],
+			screenshots: [],
 			submitting: false,
 		};
 	},
@@ -148,8 +148,6 @@ export default {
 			}
 		},
 		handleHeader(file, remove = false) {
-			this.headerDisabled = true;
-
 			let promise;
 			if (remove) {
 				promise = axios.delete(
@@ -157,6 +155,7 @@ export default {
 					this.$root.apiOptions,
 				);
 			} else {
+				this.uploadingHeader = true;
 				const form = new FormData();
 				form.set("file", file, file.name);
 				promise = axios.post(
@@ -169,23 +168,24 @@ export default {
 			const messages = this.$root.lang().addons.images.header.status;
 			return this.$root
 				.wrapSnackbar(promise, remove ? messages.remove : messages.upload)
-				.then(() => this.getHeader())
+				.then(() => this.getFiles(["header"]))
 				.finally(() => {
-					this.headerDisabled = false;
+					this.uploadingHeader = false;
 				});
 		},
-		async handleScreenshot(screenshots, index, remove = false, id) {
+		async handleScreenshot(screenshots, index, remove = false) {
 			if (Array.isArray(screenshots) && screenshots.length === 0) return;
 
 			let promise;
 			if (remove) {
 				promise = axios.delete(
-					`${this.$root.apiURL}/addons/${this.id}/screenshots/${id ?? index}`,
+					`${this.$root.apiURL}/addons/${this.id}/screenshots/${index}`,
 					this.$root.apiOptions,
 				);
 			} else {
 				// add all of them
 				// fix to stabilize upload and make one request then another...
+				this.uploadingScreenshot = true;
 				let successful = true;
 				let err;
 				for (const screen of screenshots) {
@@ -208,54 +208,40 @@ export default {
 			const messages = this.$root.lang().addons.images.screenshots.status;
 			return this.$root
 				.wrapSnackbar(promise, remove ? messages.remove : messages.upload)
-				.then(() => this.getScreens());
-		},
-		getHeader() {
-			axios
-				.get(`${this.$root.apiURL}/addons/${this.id}/files/header`, this.$root.apiOptions)
-				.then((res) => {
-					this.headerSource = `${res.data}?t=${Date.now()}`;
-				})
-				.catch(() => {
-					this.headerSource = "";
+				.then(() => this.getFiles(["screenshots"]))
+				.finally(() => {
+					this.uploadingScreenshot = false;
 				});
 		},
-		getScreens() {
-			axios
-				.get(
-					`${this.$root.apiURL}/addons/${this.id || this.$route.params.id}/files/screenshots`,
-					this.$root.apiOptions,
-				)
+		getFiles(update = ["header", "screenshots", "downloads"]) {
+			return axios
+				.get(`${this.$root.apiURL}/addons/${this.id}/files`, this.$root.apiOptions)
 				.then((res) => {
-					this.screenSources = res.data;
-				});
-			axios
-				.get(
-					`${this.$root.apiURL}/addons/${this.id || this.$route.params.id}/files/screenshot-ids`,
-					this.$root.apiOptions,
-				)
-				.then((res) => {
-					this.screenIds = res.data;
+					if (update.includes("header"))
+						this.headerSource = res.data.find((f) => f.use === "header")?.source || "";
+
+					if (update.includes("screenshots"))
+						this.screenshots = res.data.filter((f) => f.use === "screenshot").map((f) => f.source);
+
+					// return downloads to be set on addonData (backwards compatibility)
+					if (update.includes("downloads"))
+						return res.data
+							.filter((f) => f.use === "download")
+							.map(({ name, source }) => ({ key: name, links: [source] }));
+
+					return [];
 				});
 		},
 	},
 	created() {
-		this.getHeader();
-		this.getScreens();
 		Promise.all([
-			axios.get(`${this.$root.apiURL}/addons/${this.$route.params.id}`, this.$root.apiOptions),
-			axios.get(
-				`${this.$root.apiURL}/addons/${this.$route.params.id}/files/downloads`,
-				this.$root.apiOptions,
-			),
+			axios
+				.get(`${this.$root.apiURL}/addons/${this.$route.params.id}`, this.$root.apiOptions)
+				.then((res) => res.data),
+			this.getFiles(),
 		])
-			.then((res) => res.map(({ data }) => data))
 			.then(([addon, downloads]) => {
-				const loadedAddon = {
-					...addon,
-					downloads,
-				};
-				this.addonData = loadedAddon;
+				this.addonData = { ...addon, downloads };
 			})
 			.catch((err) => {
 				console.error(err);

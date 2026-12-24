@@ -7,9 +7,8 @@
 				:src="url"
 				class="mr-2"
 				:deletable="deletable"
-				:height="150"
-				:width="(150 * 16) / 9"
-				:aspect-ratio="16 / 9"
+				:width="width"
+				:height="height"
 				@fullscreen="onFullscreen(url)"
 				@delete="onDelete(url, index)"
 			/>
@@ -34,11 +33,6 @@ export default {
 			type: Array,
 			required: true,
 		},
-		ids: {
-			type: Array,
-			required: false,
-			default: undefined,
-		},
 		deletable: {
 			type: Boolean,
 			required: false,
@@ -50,16 +44,18 @@ export default {
 		return {
 			fullscreenItem: undefined,
 			previewOpen: false,
+			aspectRatio: 16 / 9,
+			height: 150,
 		};
 	},
 	computed: {
-		empty() {
-			return !this.sources.length;
+		width() {
+			return this.height * this.aspectRatio;
 		},
 	},
 	methods: {
 		onDelete(item, index) {
-			this.$emit("delete", item, index, this.ids === undefined ? undefined : this.ids[index]);
+			this.$emit("delete", item, index);
 		},
 		onFullscreen(url) {
 			this.fullscreenItem = url;
