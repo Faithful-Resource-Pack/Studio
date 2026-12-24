@@ -189,10 +189,10 @@
 				:label="$root.lang().addons.compatibility.optifine.label"
 			/>
 
-			<h2 class="text-h5">{{ $root.lang().addons.downloads.title }}</h2>
+			<h2 class="text-h5 mb-3">{{ $root.lang().addons.downloads.title }}</h2>
 
 			<!-- cannot use obj.key as index since it rerenders the form on change otherwise -->
-			<v-row v-for="(obj, index) in submittedForm.downloads" :key="index" class="mt-1">
+			<v-row v-for="(obj, index) in submittedForm.downloads" :key="index">
 				<v-col cols="12" sm="3">
 					<v-text-field
 						v-model="obj.key"
@@ -209,7 +209,7 @@
 						class="align-baseline"
 						dense
 					>
-						<v-col class="py-0">
+						<v-col>
 							<v-text-field
 								v-model="obj.links[indexLinks]"
 								clearable
@@ -218,7 +218,7 @@
 								:rules="downloadLinkRules"
 							/>
 						</v-col>
-						<v-col class="py-0 flex-grow-0 flex-shrink-0">
+						<v-col class="flex-grow-0 flex-shrink-0">
 							<v-btn
 								v-if="indexLinks === 0"
 								icon
@@ -236,7 +236,7 @@
 								<v-icon color="red lighten-1">mdi-minus</v-icon>
 							</v-btn>
 						</v-col>
-						<v-col v-if="index !== 0 && indexLinks === 0" class="py-0 flex-grow-0 flex-shrink-0">
+						<v-col v-if="index !== 0 && indexLinks === 0" class="flex-grow-0 flex-shrink-0">
 							<v-btn
 								icon
 								:title="$root.lang().addons.downloads.remove_group"

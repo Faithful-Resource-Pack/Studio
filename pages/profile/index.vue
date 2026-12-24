@@ -84,18 +84,18 @@ export default {
 			this.sending = true;
 			if (!this.$root.isLoggedIn) return;
 
-			// fix if new user
+			// clean data for validation, id/roles aren't sent
 			const data = {
-				uuid: this.localUser.uuid || "",
 				username: this.localUser.username || "",
 				bio: this.localUser.bio || "",
-				anonymous: this.localUser.anonymous || false,
+				uuid: this.localUser.uuid || "",
 				media: this.cleanedMedia,
+				anonymous: this.localUser.anonymous || false,
 			};
 
 			return this.$root
 				.wrapSnackbar(
-					axios.post(`${this.$root.apiURL}/users/profile/`, data, this.$root.apiOptions),
+					axios.post(`${this.$root.apiURL}/users/profile`, data, this.$root.apiOptions),
 				)
 				.finally(() => {
 					this.sending = false;
@@ -110,7 +110,7 @@ export default {
 			this.localUser.anonymous = this.$root.user.anonymous;
 
 			try {
-				const user = (await axios.get(`${this.$root.apiURL}/users/profile/`, this.$root.apiOptions))
+				const user = (await axios.get(`${this.$root.apiURL}/users/profile`, this.$root.apiOptions))
 					.data;
 
 				// validation fix if new user or empty user
