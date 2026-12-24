@@ -129,6 +129,8 @@ export default {
 			standby_plural: "Drop files or click to select",
 			dragging_singular: "Release to upload file",
 			dragging_plural: "Release to upload files",
+			uploading_singular: "Uploading file…",
+			uploading_plural: "Uploading files…",
 		},
 		account_manager: {
 			title: "Account manager",

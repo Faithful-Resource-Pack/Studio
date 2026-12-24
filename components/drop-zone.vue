@@ -14,10 +14,10 @@
 			id="fileInput"
 			ref="file"
 			type="file"
-			:multiple="multiple"
 			name="file"
 			class="hidden-input"
 			:accept="accept"
+			:multiple="multiple"
 			@change="onChange"
 		/>
 
@@ -25,6 +25,10 @@
 			<div v-if="isDragging">
 				<v-icon small>mdi-upload</v-icon>
 				{{ labels.dragging }}
+			</div>
+			<div v-else-if="uploading">
+				<v-progress-circular indeterminate size="20" width="2" class="mr-1" />
+				{{ labels.uploading }}
 			</div>
 			<div v-else-if="$slots.default">
 				<slot />
@@ -55,6 +59,11 @@ export default {
 			type: [File, Array],
 			required: false,
 			default: null,
+		},
+		uploading: {
+			type: Boolean,
+			required: false,
+			default: () => false,
 		},
 		disabled: {
 			type: Boolean,
@@ -116,6 +125,7 @@ export default {
 			return {
 				standby: this.multiple ? labels.standby_plural : labels.standby_singular,
 				dragging: this.multiple ? labels.dragging_plural : labels.dragging_singular,
+				uploading: this.multiple ? labels.uploading_plural : labels.uploading_singular,
 			};
 		},
 	},
