@@ -241,7 +241,7 @@ export default {
 		transfer: {
 			title: "Transfer account",
 			description:
-				"Transfers your contributions and add-ons to a new Faithful account. Once complete, your current account will be removed and cannot be logged into anymore.",
+				"Transfers your profile information, contributions, and add-ons to a new Faithful account. Once complete, your current account will be deleted, so you should only log in with your new account.",
 			btn: "Transfer account",
 			warning: "This process is irreversible!",
 			new_account: {
