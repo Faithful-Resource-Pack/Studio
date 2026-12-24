@@ -11,26 +11,19 @@
 				<div
 					class="d-flex align-center justify-center"
 					style="height: 100%"
-					:style="{
-						backgroundColor: $root.theme.isDark
-							? 'rgba(255, 255, 255, 0.12)'
-							: 'rgba(0, 0, 0, 0.12)',
-					}"
+					:style="{ backgroundColor: placeholderBackground }"
 				>
 					<v-progress-circular v-if="src" indeterminate />
 					<v-icon v-else x-large>mdi-image-off</v-icon>
 				</div>
 			</template>
 		</v-img>
-		<v-card
-			class="theme--dark d-inline-block ma-2"
-			rounded
-			style="position: absolute; right: 0; top: 0"
-		>
+		<v-card class="theme--dark d-inline-block ma-2" style="position: absolute; right: 0; top: 0">
 			<v-btn
 				v-if="$listeners.fullscreen"
 				small
 				icon
+				style="border-radius: 4px"
 				:title="$root.lang().global.emitting_image.fullscreen"
 				@click="$emit('fullscreen', src)"
 			>
@@ -40,10 +33,11 @@
 				v-if="deletable"
 				small
 				icon
+				style="border-radius: 4px"
 				:title="$root.lang().global.emitting_image.delete"
 				@click="$emit('delete', src)"
 			>
-				<v-icon small color="white">mdi-delete</v-icon>
+				<v-icon small color="red lighten-1">mdi-delete</v-icon>
 			</v-btn>
 		</v-card>
 	</div>
@@ -65,5 +59,10 @@ export default {
 		},
 	},
 	emits: ["fullscreen", "delete"],
+	computed: {
+		placeholderBackground() {
+			return this.$root.theme.isDark ? "rgba(255, 255, 255, 0.12)" : "rgba(0, 0, 0, 0.12)";
+		},
+	},
 };
 </script>

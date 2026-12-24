@@ -7,7 +7,7 @@
 				rounded
 				style="position: absolute; right: 0; top: 0"
 			>
-				<v-btn icon color="white" @click="close">
+				<v-btn icon color="white" style="border-radius: 4px" @click="close">
 					<v-icon>mdi-close</v-icon>
 				</v-btn>
 			</v-card>
