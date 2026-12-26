@@ -63,7 +63,7 @@
 							Bedrock Edition
 						</div>
 						<div class="d-flex align-center">
-							<v-icon left small>{{ checked(addon.options.optifine) }}</v-icon>
+							<v-icon left small>{{ checked(addon.options.tags.includes("OptiFine")) }}</v-icon>
 							{{ $root.lang().review.addon.labels.optifine }}
 						</div>
 					</div>

@@ -441,9 +441,6 @@ export default {
 			tags: {
 				label: "Add-on tags",
 			},
-			optifine: {
-				label: "Requires OptiFine",
-			},
 		},
 		downloads: {
 			title: "Downloads",

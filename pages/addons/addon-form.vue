@@ -173,12 +173,6 @@
 				</v-chip>
 			</v-chip-group>
 
-			<v-checkbox
-				v-model="submittedForm.options.optifine"
-				class="pt-5"
-				:label="$root.lang().addons.compatibility.optifine.label"
-			/>
-
 			<h2 class="text-h5 mb-3">{{ $root.lang().addons.downloads.title }}</h2>
 
 			<!-- cannot use obj.key as index since it rerenders the form on change otherwise -->
@@ -468,7 +462,6 @@ export default {
 				options: {
 					tags: [],
 					packs: [],
-					optifine: false,
 				},
 			},
 			headerValid: false,
