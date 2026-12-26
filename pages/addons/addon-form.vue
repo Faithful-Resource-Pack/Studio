@@ -165,17 +165,11 @@
 				class="d-flex flex-row align-center"
 			>
 				<span class="subtitle-1 text--secondary mt-1">
-					{{ $root.lang().addons.compatibility.editions.label }}
+					{{ $root.lang().addons.compatibility.tags.label }}
 				</span>
 				<div class="px-2" />
-				<v-chip
-					v-for="edition in tags"
-					:key="edition.name"
-					filter
-					:value="edition.name"
-					:style="{ color: edition.color }"
-				>
-					{{ edition.name }}
+				<v-chip v-for="tag in tags" :key="tag" filter :value="tag">
+					{{ tag }}
 				</v-chip>
 			</v-chip-group>
 
@@ -491,10 +485,7 @@ export default {
 			validForm: false,
 			packs: {},
 			// todo: make this a real tag list
-			tags: [
-				{ name: "Java", color: "#1dd96a" },
-				{ name: "Bedrock", color: "#eee" },
-			],
+			tags: settings.addon_tags,
 			users: [],
 			previewOpen: false,
 		};

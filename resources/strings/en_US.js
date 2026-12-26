@@ -435,14 +435,14 @@ export default {
 		},
 		compatibility: {
 			title: "Compatibility",
-			optifine: {
-				label: "Requires OptiFine",
-			},
-			editions: {
-				label: "Supported editions",
-			},
 			packs: {
 				label: "Supported packs",
+			},
+			tags: {
+				label: "Add-on tags",
+			},
+			optifine: {
+				label: "Requires OptiFine",
 			},
 		},
 		downloads: {
