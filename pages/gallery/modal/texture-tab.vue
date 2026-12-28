@@ -1,5 +1,5 @@
 <template>
-	<v-expansion-panels accordion :multiple="$vuetify.breakpoint.mdAndUp" flat :value="init">
+	<v-expansion-panels accordion :multiple="$vuetify.breakpoint.smAndUp" flat :value="init">
 		<v-expansion-panel v-for="use in uses" :key="use.id">
 			<v-expansion-panel-header expand-icon="mdi-menu-down" class="pa-0">
 				<v-list-item class="px-0">
@@ -68,7 +68,7 @@ export default {
 			);
 		},
 		init() {
-			return this.$vuetify.breakpoint.mdAndUp
+			return this.$vuetify.breakpoint.smAndUp
 				? Array.from({ length: this.uses.length }, (_, i) => i)
 				: null;
 		},
