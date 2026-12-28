@@ -1,5 +1,8 @@
 <template>
-	<div class="d-flex flex-column pa-2 ga-4" :class="{ 'overflow-auto': $vuetify.breakpoint.smAndDown }">
+	<div
+		class="d-flex flex-column pa-2 ga-4"
+		:class="{ 'overflow-auto': $vuetify.breakpoint.smAndDown }"
+	>
 		<template v-if="loading">
 			<div v-for="group in skeletonGroups" :key="group[0]" class="d-flex flex-row ga-4">
 				<div v-for="pack in group" :key="pack">

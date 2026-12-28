@@ -30,14 +30,16 @@
 						</p>
 					</gallery-image>
 					<v-btn
-						class="ma-2 gallery-share"
+						class="gallery-share"
+						:class="{ 'ma-1': !useSmallShare }"
+						:small="useSmallShare"
 						absolute
 						plain
 						icon
 						:title="$root.lang().gallery.share"
 						@click.stop="$emit('share', texture.textureID)"
 					>
-						<v-icon>mdi-share-variant</v-icon>
+						<v-icon :small="useSmallShare">mdi-share-variant</v-icon>
 					</v-btn>
 				</template>
 
@@ -177,6 +179,9 @@ export default {
 				texture_name: { fontSize: `${fontSize * 2}px` },
 				message: { fontSize: `${fontSize * 1.2}px` },
 			};
+		},
+		useSmallShare() {
+			return this.shownColumns > 8;
 		},
 		lastContributions() {
 			if (this.isMojang) return undefined;
