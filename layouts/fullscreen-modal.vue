@@ -10,7 +10,7 @@
 		<!-- eslint-disable-next-line vue/no-v-html -->
 		<div class="styles" v-html="pageStyles" />
 		<v-card class="d-flex flex-column">
-			<v-toolbar class="flex-grow-0 px-2">
+			<v-toolbar class="flex-grow-0 px-2" style="z-index: 203">
 				<v-btn icon :title="$root.lang().global.btn.close" @click.stop="closeModal">
 					<v-icon>mdi-close</v-icon>
 				</v-btn>
@@ -18,12 +18,7 @@
 					{{ $root.lang().global.loading }}
 					<v-progress-circular indeterminate size="25" width="3" class="ml-2" />
 				</v-toolbar-title>
-				<v-list-item-content v-else class="ml-5">
-					<v-toolbar-title v-if="title">{{ title }}</v-toolbar-title>
-					<v-list-item-subtitle v-if="subtitle" class="text--secondary">
-						{{ subtitle }}
-					</v-list-item-subtitle>
-				</v-list-item-content>
+				<v-toolbar-title v-else-if="title">{{ title }}</v-toolbar-title>
 				<v-spacer v-if="$slots.toolbar" />
 				<slot name="toolbar" />
 			</v-toolbar>
@@ -43,11 +38,6 @@ export default {
 			required: true,
 		},
 		title: {
-			type: String,
-			required: false,
-			default: "",
-		},
-		subtitle: {
 			type: String,
 			required: false,
 			default: "",

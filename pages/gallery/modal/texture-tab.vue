@@ -1,55 +1,38 @@
 <template>
-	<div>
-		<!-- eslint-disable vue/valid-v-slot -->
-		<div class="py-3">
-			<h2 class="text-h5 mb-3">{{ $root.lang().gallery.modal.info.uses }}</h2>
-			<v-data-table
-				dense
-				:headers="headers.uses"
-				:items="uses"
-				hide-default-footer
-				disable-pagination
-			>
-				<!-- use names can be empty/null -->
-				<template #item.name="{ value }">
-					<template v-if="value">{{ value }}</template>
-					<i v-else>{{ $root.lang().database.nameless }}</i>
-				</template>
-			</v-data-table>
-		</div>
-		<div class="py-3">
-			<h2 class="text-h5 mb-3">{{ $root.lang().gallery.modal.info.paths }}</h2>
-			<div v-for="edition in editions" :key="edition">
-				<h3 class="uppercase text--secondary my-2">{{ edition.toTitleCase() }} Edition</h3>
-				<v-data-table
+	<v-expansion-panels accordion :multiple="$vuetify.breakpoint.mdAndUp" flat :value="init">
+		<v-expansion-panel v-for="use in uses" :key="use.id">
+			<v-expansion-panel-header expand-icon="mdi-menu-down" class="pa-0">
+				<v-list-item class="px-0">
+					<v-list-item-avatar rounded class="secondary white--text use-id">
+						#{{ use.id }}
+					</v-list-item-avatar>
+					<v-list-item-content>
+						<v-list-item-title>
+							<template v-if="use.name">{{ use.name }}</template>
+							<template v-else>
+								<i>{{ $root.lang().database.nameless }}</i>
+							</template>
+						</v-list-item-title>
+						<v-list-item-subtitle>{{ use.edition.toTitleCase() }} Edition</v-list-item-subtitle>
+					</v-list-item-content>
+				</v-list-item>
+			</v-expansion-panel-header>
+			<v-expansion-panel-content>
+				<v-list-item
+					v-for="path in paths[use.id]"
+					:key="path.id"
+					class="ps-4 pe-0"
 					dense
-					:headers="headers.paths"
-					:items="paths[edition]"
-					hide-default-footer
-					disable-pagination
+					:style="{ borderLeft: `1px solid #${$root.theme.isDark ? 'ffffff' : '000000'}33` }"
 				>
-					<template #item.name="{ value }">
-						<span :title="value">{{ truncatePathName(value) }}</span>
-					</template>
-					<template #item.versions="{ value }">
-						<!-- title property gives alt text -->
-						<span :title="value.join(', ')">{{ formatPathVersions(value) }}</span>
-					</template>
-				</v-data-table>
-			</div>
-		</div>
-		<v-btn
-			v-if="$root.isAdmin"
-			block
-			color="secondary"
-			class="my-5"
-			:to="`/textures/all/${textureObj.texture.id}`"
-		>
-			<v-icon left>mdi-pencil</v-icon>
-			{{ $root.lang().database.textures.edit_texture }}
-		</v-btn>
-		<!-- eslint-enable vue/valid-v-slot -->
-	</div>
+					<v-list-item-content>
+						<v-list-item-title>{{ path.name }}</v-list-item-title>
+						<v-list-item-subtitle>{{ formatPathVersions(path.versions) }}</v-list-item-subtitle>
+					</v-list-item-content>
+				</v-list-item>
+			</v-expansion-panel-content>
+		</v-expansion-panel>
+	</v-expansion-panels>
 </template>
 
 <script>
@@ -63,44 +46,6 @@ export default {
 			required: true,
 		},
 	},
-	data() {
-		return {
-			headers: {
-				uses: [
-					{
-						text: this.$root.lang().gallery.modal.data.use_id,
-						value: "id",
-					},
-					{
-						text: this.$root.lang().gallery.modal.data.use_name,
-						value: "name",
-					},
-					{
-						text: this.$root.lang().gallery.modal.data.edition,
-						value: "edition",
-					},
-				],
-				paths: [
-					{
-						text: this.$root.lang().gallery.modal.data.path_id,
-						value: "id",
-					},
-					{
-						text: this.$root.lang().gallery.modal.data.resource_pack_path,
-						value: "name",
-					},
-					{
-						text: this.$root.lang().gallery.modal.data.mc_versions,
-						value: "versions",
-					},
-					{
-						text: this.$root.lang().gallery.modal.data.use_id,
-						value: "use",
-					},
-				],
-			},
-		};
-	},
 	methods: {
 		formatPathVersions(versions) {
 			if (versions.length === 1) return versions[0];
@@ -113,36 +58,19 @@ export default {
 			return this.textureObj.uses;
 		},
 		paths() {
-			return this.textureObj.paths
-				.map((path) => ({
+			return Object.groupBy(
+				this.textureObj.paths.map((path) => ({
 					...path,
 					// sort() mutates the original array so we need to clone it
 					versions: Array.from(path.versions).sort(versionSorter),
-				}))
-				.reduce((acc, cur) => {
-					const edition = this.uses.find((u) => u.id === cur.use)?.edition;
-					if (!edition) return acc;
-					acc[edition] ||= [];
-					acc[edition].push(cur);
-					return acc;
-				}, {});
+				})),
+				({ use }) => use,
+			);
 		},
-		editions() {
-			// faster to search path keys than use .some with uses
-			const availableEditions = Object.keys(this.paths);
-
-			// trick to make sure editions are sorted
-			return settings.editions.filter((e) => availableEditions.includes(e));
-		},
-		// cool trick to ensure the method is rerun when the width changes
-		truncatePathName() {
-			const { width, thresholds } = this.$vuetify.breakpoint;
-			return (pathName) => {
-				// https://www.desmos.com/calculator/k9eskissne for more info
-				const limit = Math.max(20, (width - thresholds.md) / 3);
-				if (this.$vuetify.breakpoint.mobile || pathName.length < limit) return pathName;
-				return `…${pathName.slice(pathName.length - limit)}`;
-			};
+		init() {
+			return this.$vuetify.breakpoint.mdAndUp
+				? Array.from({ length: this.uses.length }, (_, i) => i)
+				: null;
 		},
 	},
 };

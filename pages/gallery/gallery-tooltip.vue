@@ -70,8 +70,8 @@ export default {
 		},
 	},
 	methods: {
-		discordIDToName(id) {
-			const user = idToUser[id];
+		discordIDtoName(id) {
+			const user = this.idToUser[id];
 			return user?.username ?? this.$root.lang().gallery.error_message.user_anonymous;
 		},
 	},

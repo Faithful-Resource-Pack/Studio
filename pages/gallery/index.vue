@@ -127,13 +127,13 @@ export default {
 			sort: localStorage.getItem(SORT_KEY) || "nameAsc",
 			// how long a request took
 			timer: { start: null, end: null },
-			// current results
-			textures: [],
-			// loaded contributors
-			idToUser: {},
 			// whether modal is open
 			modalOpen: false,
-			// object of pack id -> pack display name
+			// current results
+			textures: [],
+			// object of discord id -> user object
+			idToUser: {},
+			// object of pack id -> pack object
 			packToName: {},
 			// for legacy url support
 			legacyPackIDs: {
@@ -331,7 +331,7 @@ export default {
 
 		axios.get(`${this.$root.apiURL}/packs/raw`).then((res) => {
 			this.packToName = Object.values(res.data).reduce((acc, cur) => {
-				acc[cur.id] = cur.name;
+				acc[cur.id] = cur;
 				return acc;
 			}, {});
 		});

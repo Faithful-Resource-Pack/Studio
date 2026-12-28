@@ -120,11 +120,7 @@ export default {
 	data() {
 		return {
 			// search values available
-			options: {
-				packs: [],
-				tags: [],
-				editions: ["all", ...settings.editions],
-			},
+			tags: [],
 			currentSearch: {},
 			currentDisplay: {},
 		};
@@ -145,13 +141,13 @@ export default {
 	},
 	computed: {
 		packList() {
-			return Object.entries(this.packToName).map(([id, name]) => ({
+			return Object.entries(this.packToName).map(([id, { name }]) => ({
 				label: name,
 				value: id,
 			}));
 		},
 		editionList() {
-			return this.options.editions.map((e) => ({
+			return ["all", ...settings.editions].map((e) => ({
 				label: e === "all" ? this.$root.lang().gallery.all : e.toTitleCase(),
 				value: e,
 			}));
@@ -178,7 +174,7 @@ export default {
 		},
 		tagList() {
 			return (
-				this.options.tags
+				this.tags
 					// filter out java and bedrock tags as they're already covered by edition
 					.filter((t) => !["java", "bedrock"].includes(t.toLowerCase()))
 					.map((t) => ({
@@ -194,11 +190,8 @@ export default {
 		},
 	},
 	created() {
-		// saves a request
-		this.options.packs = Object.values(this.packToName);
-
 		axios.get(`${this.$root.apiURL}/textures/tags`).then((res) => {
-			this.options.tags = ["all", ...res.data];
+			this.tags = ["all", ...res.data];
 		});
 	},
 	watch: {

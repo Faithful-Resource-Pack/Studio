@@ -1,12 +1,22 @@
 <template>
-	<fullscreen-modal
-		v-model="modalOpen"
-		:loading="loading"
-		:title="title"
-		:subtitle="subtitle"
-		@close="closeModal"
-	>
+	<fullscreen-modal v-model="modalOpen" :loading="loading" :title="title" @close="closeModal">
 		<template #toolbar>
+			<v-btn
+				v-if="$root.isAdmin"
+				icon
+				:title="$root.lang().database.textures.edit_texture"
+				:to="`/textures/all/${textureID}`"
+			>
+				<v-icon>mdi-image-edit</v-icon>
+			</v-btn>
+			<v-btn
+				v-if="$root.isAdmin"
+				icon
+				:title="$root.lang().database.contributions.edit_contribution"
+				:to="`/contributions/${textureID}`"
+			>
+				<v-icon>mdi-account-edit</v-icon>
+			</v-btn>
 			<v-btn icon :title="$root.lang().gallery.share" @click="$emit('share', textureID)">
 				<v-icon>mdi-share-variant</v-icon>
 			</v-btn>
@@ -15,46 +25,66 @@
 		<v-container v-if="error" class="d-flex align-center justify-center flex-grow-1">
 			<ascii-error :subtitle="error" :errorCode="errorCode" />
 		</v-container>
-		<div v-else class="gallery-modal-container pa-5 ga-2">
-			<image-display
-				:textureObj="textureObj"
-				:loading="loading"
-				:packToName="packToName"
-				:animated="animated"
-				:ignoreList="ignoreList"
-			/>
 
-			<div class="flex-grow-1 pa-2">
-				<v-alert v-if="isIgnored" type="info" text color="primary" icon="mdi-information-outline">
-					{{ $root.lang().gallery.modal.ignored }}
-				</v-alert>
-				<v-tabs id="info-tabs" v-model="selectedTab" :show-arrows="false">
-					<v-tabs-slider />
-					<v-tab v-for="tab in displayedTabs" :key="tab">{{ tab }}</v-tab>
-				</v-tabs>
-				<v-tabs-items v-model="selectedTab">
-					<v-tab-item v-for="tab in displayedTabs" :key="tab">
-						<template v-if="loading">
-							<div v-for="i in Array.from({ length: 2 }).keys()" :key="i">
-								<v-skeleton-loader type="heading" class="pt-5 pb-2" />
-								<!-- cool trick where each table has more rows than the last -->
-								<v-skeleton-loader :type="`table-row-divider@${i + 2}`" class="mx-2 pb-5" />
-							</div>
-						</template>
-						<texture-tab v-else-if="tab === displayedTabs.information" :textureObj="textureObj" />
-						<author-tab
-							v-else-if="tab === displayedTabs.authors"
-							:textureID="textureObj.texture.id"
-							:contributions="textureObj.contributions"
-							:packToName="packToName"
-							:idToUser="idToUser"
-						/>
-						<animation-tab
-							v-else-if="tab === displayedTabs.animation"
-							:mcmeta="textureObj.mcmeta"
-						/>
-					</v-tab-item>
-				</v-tabs-items>
+		<!-- don't vertically center page on mobile so expanders on tall phones don't shift the screen up -->
+		<div v-else class="d-flex align-start align-md-center justify-center flex-grow-1">
+			<!-- add margins on xl screens (like dashboard) but every other screen uses full width -->
+			<div class="d-flex flex-md-row flex-column ma-4 ga-2" style="width: 100%; max-width: 1440px">
+				<image-display
+					:textureObj="textureObj"
+					:loading="loading"
+					:packToName="packToName"
+					:animated="animated"
+					:ignoreList="ignoreList"
+				/>
+
+				<!-- grow content to fit dynamic height of images and overflow with scroll -->
+				<div
+					class="flex-grow-1 ma-2"
+					style="position: relative"
+					:class="{ 'overflow-y-auto': $vuetify.breakpoint.mdAndUp }"
+				>
+					<div :style="$vuetify.breakpoint.mdAndUp && 'position: absolute; width: 100%'">
+						<!-- sticky header -->
+						<v-sheet style="position: sticky; top: 0; z-index: 202" class="mb-2">
+							<h1 class="text-h4">{{ title }}</h1>
+							<p class="text--secondary">{{ subtitle }}</p>
+							<v-alert
+								v-if="isIgnored"
+								type="info"
+								text
+								color="primary"
+								icon="mdi-information-outline"
+								class="mb-2"
+							>
+								{{ $root.lang().gallery.modal.ignored }}
+							</v-alert>
+							<v-tabs id="info-tabs" v-model="selectedTab" :show-arrows="false">
+								<v-tabs-slider />
+								<v-tab v-for="tab in tabs" :key="tab.id" :disabled="tab.disabled">
+									{{ $root.lang().gallery.modal.tabs[tab.id] }}
+								</v-tab>
+							</v-tabs>
+						</v-sheet>
+						<v-tabs-items v-model="selectedTab">
+							<v-tab-item v-for="tab in tabs" :key="tab.id">
+								<v-skeleton-loader
+									v-if="loading"
+									type="list-item-avatar-two-line@3"
+									class="mx-n4"
+								/>
+								<texture-tab v-else-if="tab.id === 'texture'" :textureObj="textureObj" />
+								<author-tab
+									v-else-if="tab.id === 'authors'"
+									:contributions="textureObj.contributions"
+									:packToName="packToName"
+									:idToUser="idToUser"
+								/>
+								<animation-tab v-else-if="tab.id === 'animation'" :mcmeta="textureObj.mcmeta" />
+							</v-tab-item>
+						</v-tabs-items>
+					</div>
+				</div>
 			</div>
 		</div>
 	</fullscreen-modal>
@@ -151,18 +181,21 @@ export default {
 			return this.ignoreList.some((el) => url.includes(el));
 		},
 		tabs() {
-			const availableTabs = ["information", "authors"];
-			if (this.loading) return availableTabs;
-
-			// only show animation tab if there's an mcmeta
-			if (Object.keys(this.textureObj.mcmeta || {}).length) availableTabs.push("animation");
-			return availableTabs;
-		},
-		displayedTabs() {
-			return this.tabs.reduce((acc, cur) => {
-				acc[cur] = this.$root.lang().gallery.modal.tabs[cur];
-				return acc;
-			}, {});
+			return [
+				{
+					id: "texture",
+					disabled: false,
+				},
+				{
+					id: "authors",
+					// any available contributions can still be shown if exists
+					disabled: this.isIgnored && !this.textureObj.contributions.length,
+				},
+				{
+					id: "animation",
+					disabled: this.loading || !Object.keys(this.textureObj.mcmeta || {}).length,
+				},
+			];
 		},
 	},
 	watch: {
@@ -192,14 +225,21 @@ export default {
 			immediate: true,
 		},
 		loading(nv) {
-			// not loading and there is a hash
-			if (!nv && location.hash) {
-				this.selectedTab = this.tabs.indexOf(location.hash.slice(1));
+			if (nv) return;
+
+			if (location.hash) {
+				const idx = this.tabs.findIndex(
+					(tab) => tab.id === location.hash.slice(1) && !tab.disabled,
+				);
+				if (idx === -1) location.hash = this.tabs[0].id;
+				else this.selectedTab = idx;
+			} else {
+				location.hash = this.tabs[0].id;
 			}
 		},
 		selectedTab(nv) {
 			if (this.loading) return;
-			location.hash = this.tabs[nv];
+			location.hash = this.tabs[nv].id;
 		},
 		value: {
 			handler(n) {
@@ -216,13 +256,6 @@ export default {
 </script>
 
 <style lang="scss">
-.gallery-modal-container {
-	display: flex;
-	flex-flow: row wrap;
-	justify-content: space-between;
-	align-items: flex-start;
-}
-
 $modal-image-size: 160px;
 
 .gallery-modal-texture {
@@ -237,8 +270,8 @@ $modal-image-size: 160px;
 .skeleton-caption {
 	text-align: center;
 	max-width: $modal-image-size;
-	height: 48px;
-	font-size: 1em;
+	font-weight: 500;
+	font-size: 1rem;
 }
 
 // roughly the average pack length

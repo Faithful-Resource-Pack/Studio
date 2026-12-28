@@ -81,7 +81,7 @@
 								<i>{{ $root.lang().database.nameless }}</i>
 							</template>
 						</v-list-item-title>
-						<v-list-item-subtitle>{{ use.edition.toTitleCase() }}</v-list-item-subtitle>
+						<v-list-item-subtitle>{{ use.edition.toTitleCase() }} Edition</v-list-item-subtitle>
 					</v-list-item-content>
 
 					<v-list-item-action class="merged-actions">

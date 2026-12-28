@@ -1,16 +1,16 @@
 <template>
-	<div class="overflow-auto pa-2">
+	<div class="d-flex flex-column pa-2 ga-4" :class="{ 'overflow-auto': $vuetify.breakpoint.smAndDown }">
 		<template v-if="loading">
-			<div v-for="group in skeletonGroups" :key="group[0]" class="d-flex flex-row pb-2 pb-sm-0">
-				<div v-for="pack in group" :key="pack" class="px-2 pb-sm-2">
+			<div v-for="group in skeletonGroups" :key="group[0]" class="d-flex flex-row ga-4">
+				<div v-for="pack in group" :key="pack">
 					<v-skeleton-loader type="image" width="160" height="160" />
 					<v-skeleton-loader type="text" class="skeleton-caption d-flex justify-center mt-2" />
 				</div>
 			</div>
 		</template>
 		<template v-else>
-			<div v-for="group in imageGroups" :key="group[0].id" class="d-flex flex-row pb-2 pb-sm-0">
-				<div v-for="pack in group" :key="pack.id" class="px-2 pb-sm-2">
+			<div v-for="group in imageGroups" :key="group[0].id" class="d-flex flex-row ga-4">
+				<div v-for="pack in group" :key="pack.id">
 					<gallery-image
 						:ref="`image-${pack.name}`"
 						modal
@@ -114,7 +114,7 @@ export default {
 	},
 	computed: {
 		packs() {
-			return this.$vuetify.breakpoint.mdAndDown ? [PACK_SLIDER_ORDER] : PACK_GRID_ORDER;
+			return this.$vuetify.breakpoint.smAndDown ? [PACK_SLIDER_ORDER] : PACK_GRID_ORDER;
 		},
 		skeletonGroups() {
 			return this.packs.map((group) => group.map(() => crypto.randomUUID()));
@@ -126,7 +126,7 @@ export default {
 				group.map((pack) => ({
 					id: crypto.randomUUID(),
 					name: pack,
-					displayName: this.packToName[pack],
+					displayName: this.packToName[pack].name,
 					image: this.textureObj.urls[pack],
 				})),
 			);

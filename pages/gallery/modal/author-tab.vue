@@ -1,65 +1,89 @@
 <template>
-	<div>
-		<!-- eslint-disable vue/valid-v-slot -->
-		<!-- vuetify uses dots as table fields but eslint reads them as modifiers -->
-		<div v-for="{ category, packs } in authorCategories" :key="category" class="py-3">
-			<h2 class="text-h5 mb-3">{{ category }}</h2>
-			<!-- only need dense for lg since the mobile layout is horizontal anyways -->
-			<v-row :dense="$vuetify.breakpoint.lg">
-				<v-col v-for="pack in packs" :key="pack" cols="12" sm="6">
-					<h3 class="uppercase text--secondary my-2">
-						{{ packToName[pack] }}
-					</h3>
-					<v-data-table
-						dense
-						:headers="headers"
-						:items="filterContributions(pack)"
-						hide-default-footer
-						disable-pagination
-						:no-data-text="$root.lang().gallery.modal.no_contributions"
-					>
-						<template #item.authors="{ value }">
-							<v-btn x-small icon class="text--secondary" @click="copySubmissionAuthors(value)">
+	<v-expansion-panels accordion flat>
+		<v-expansion-panel
+			v-for="{ pack, contribs } in contributionsByPack"
+			:key="pack.id"
+			:disabled="!contribs.length"
+		>
+			<v-expansion-panel-header expand-icon="mdi-menu-down" class="pa-0">
+				<!-- need to visually disable list too (doesn't inherit behavior) -->
+				<v-list-item class="px-0" :disabled="!contribs.length">
+					<v-list-item-avatar class="database-list-avatar">
+						<v-img :src="pack.logo" />
+					</v-list-item-avatar>
+					<v-list-item-content>
+						<v-list-item-title>{{ pack.name }}</v-list-item-title>
+						<v-list-item-subtitle>
+							{{ contributionsString(contribs.length) }}
+						</v-list-item-subtitle>
+					</v-list-item-content>
+				</v-list-item>
+			</v-expansion-panel-header>
+			<v-expansion-panel-content>
+				<v-list-item
+					v-for="contribution in contribs"
+					:key="contribution.id"
+					class="ps-4 pe-0"
+					dense
+					:style="{ borderLeft: `1px solid #${$root.theme.isDark ? 'ffffff' : '000000'}33` }"
+				>
+					<v-list-item-content>
+						<v-list-item-title>
+							{{ $root.formatDate(contribution.date) }}
+							<v-btn
+								x-small
+								icon
+								class="text--secondary"
+								@click="copySubmissionAuthors(contribution.authors)"
+							>
 								<v-icon x-small>mdi-content-copy</v-icon>
 							</v-btn>
-							<span v-for="(author, i) in value" :key="author.id">
-								<!-- doing this with .join would be easier but we need links to work -->
-								<a
+						</v-list-item-title>
+						<v-list-item-subtitle>
+							<div class="d-flex flex-row flex-wrap ga-2">
+								<v-chip
+									v-for="author in contribution.authors"
+									:key="author.id"
+									small
 									:href="`https://faithfulpack.net/user/${author.id}`"
 									target="_blank"
 									rel="noopener noreferrer"
-									class="hover-underline text--primary"
-									>{{ author.username }}</a
 								>
-								<template v-if="i !== value.length - 1">, </template>
-							</span>
-						</template>
-					</v-data-table>
-				</v-col>
-			</v-row>
-		</div>
-		<v-btn
-			v-if="$root.isAdmin"
-			block
-			color="secondary"
-			class="my-5"
-			:to="`/contributions/${textureID}`"
-		>
-			<v-icon left>mdi-pencil</v-icon>
-			{{ $root.lang().database.contributions.edit_contribution }}
-		</v-btn>
-		<!-- eslint-enable vue/valid-v-slot -->
-	</div>
+									<v-img
+										width="16"
+										height="16"
+										:src="`https://vzge.me/face/16/${author.uuid || 'X-Steve'}`"
+										class="mr-1"
+										:alt="
+											$root
+												.lang()
+												.global.account_manager.avatar_alt_text.replace('%s', author.username)
+										"
+									/>
+									{{ author.username }}
+								</v-chip>
+							</div>
+						</v-list-item-subtitle>
+					</v-list-item-content>
+				</v-list-item>
+			</v-expansion-panel-content>
+		</v-expansion-panel>
+	</v-expansion-panels>
 </template>
 
 <script>
+const PACK_ORDER = [
+	"faithful_32x",
+	"faithful_64x",
+	"classic_faithful_32x",
+	"classic_faithful_64x",
+	"classic_faithful_32x_jappa",
+	"classic_faithful_64x_jappa",
+];
+
 export default {
 	name: "author-tab",
 	props: {
-		textureID: {
-			type: String,
-			required: true,
-		},
 		contributions: {
 			type: Array,
 			required: true,
@@ -72,38 +96,6 @@ export default {
 			type: Object,
 			required: true,
 		},
-	},
-	data() {
-		return {
-			authorCategories: [
-				{
-					category: "Faithful",
-					packs: ["faithful_32x", "faithful_64x"],
-				},
-				{
-					category: "Classic Faithful",
-					packs: ["classic_faithful_32x", "classic_faithful_64x"],
-				},
-				{
-					category: "Classic Faithful Jappa",
-					packs: ["classic_faithful_32x_jappa", "classic_faithful_64x_jappa"],
-				},
-			],
-			headers: [
-				{
-					text: this.$root.lang().gallery.modal.data.contribution_id,
-					value: "id",
-				},
-				{
-					text: this.$root.lang().gallery.modal.data.date,
-					value: "date",
-				},
-				{
-					text: this.$root.lang().gallery.modal.data.authors,
-					value: "authors",
-				},
-			],
-		};
 	},
 	methods: {
 		copySubmissionAuthors(authors) {
@@ -136,6 +128,22 @@ export default {
 						};
 					}),
 				}));
+		},
+		contributionsString(length) {
+			const baseStrings = this.$root.lang().database.contributions;
+			const base =
+				length === 1
+					? baseStrings.contribution_count_singular
+					: baseStrings.contribution_count_plural;
+			return base.replace("%d", length);
+		},
+	},
+	computed: {
+		contributionsByPack() {
+			return PACK_ORDER.map((pack) => ({
+				pack: this.packToName[pack],
+				contribs: this.filterContributions(pack),
+			}));
 		},
 	},
 };
