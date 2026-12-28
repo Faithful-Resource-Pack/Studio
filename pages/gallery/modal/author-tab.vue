@@ -1,5 +1,5 @@
 <template>
-	<v-expansion-panels accordion flat>
+	<v-expansion-panels accordion flat :multiple="$vuetify.breakpoint.smAndUp">
 		<v-expansion-panel
 			v-for="{ pack, contribs } in contributionsByPack"
 			:key="pack.id"
