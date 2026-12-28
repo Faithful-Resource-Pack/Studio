@@ -29,7 +29,7 @@
 		<!-- don't vertically center page on mobile so expanders on tall phones don't shift the screen up -->
 		<div v-else class="d-flex align-start align-md-center justify-center flex-grow-1">
 			<!-- add margins on xl screens (like dashboard) but every other screen uses full width -->
-			<div class="d-flex flex-md-row flex-column ma-4 ga-2" style="width: 100%; max-width: 1440px">
+			<div class="d-flex flex-md-row flex-column ma-4 gx-4" style="width: 100%; max-width: 1440px">
 				<image-display
 					:textureObj="textureObj"
 					:loading="loading"
@@ -40,14 +40,14 @@
 
 				<!-- grow content to fit dynamic height of images and overflow with scroll -->
 				<div
-					class="flex-grow-1 ma-3"
+					class="flex-grow-1"
 					style="position: relative"
-					:class="{ 'overflow-y-auto': $vuetify.breakpoint.mdAndUp }"
+					:class="$vuetify.breakpoint.mdAndUp ? 'overflow-y-auto' : 'mx-3'"
 				>
 					<div :style="$vuetify.breakpoint.mdAndUp && 'position: absolute; width: 100%'">
 						<!-- sticky header -->
 						<v-sheet style="position: sticky; top: 0; z-index: 202" class="mb-2">
-							<div :class="{ 'text-center': $vuetify.breakpoint.smAndDown }">
+							<div :class="{ 'text-center pt-3': $vuetify.breakpoint.smAndDown }">
 								<h1 class="text-h4">{{ title }}</h1>
 								<p class="text--secondary">{{ subtitle }}</p>
 							</div>
@@ -256,38 +256,3 @@ export default {
 	},
 };
 </script>
-
-<style lang="scss">
-$modal-image-size: 160px;
-
-.gallery-modal-texture {
-	height: $modal-image-size;
-	width: $modal-image-size;
-	position: relative;
-	background-size: cover;
-	background-position: center;
-}
-
-.gallery-modal-caption,
-.skeleton-caption {
-	text-align: center;
-	max-width: $modal-image-size;
-	font-weight: 500;
-	font-size: 1rem;
-}
-
-// roughly the average pack length
-.skeleton-caption .v-skeleton-loader__bone {
-	max-width: 70%;
-}
-
-.theme--dark .gallery-modal-texture {
-	background: url(/resources/transparency.png) center;
-}
-
-.gallery-modal-texture > * {
-	position: absolute;
-	height: $modal-image-size;
-	width: $modal-image-size;
-}
-</style>

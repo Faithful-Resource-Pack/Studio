@@ -36,7 +36,7 @@
 		"@types/prismjs": "^1.26.6",
 		"eslint": "^10.17.0",
 		"eslint-plugin-vue": "^10.14.0",
-		"nodemon": "^3.1.14"
+		"nodemon": "^3.1.15"
 	},
 	"peerDependencies": {
 		"vue-eslint-parser": "^10.4.0"
