@@ -330,10 +330,7 @@ export default {
 		});
 
 		axios.get(`${this.$root.apiURL}/packs/raw`).then((res) => {
-			this.packToName = Object.values(res.data).reduce((acc, cur) => {
-				acc[cur.id] = cur;
-				return acc;
-			}, {});
+			this.packToName = res.data;
 		});
 
 		axios.get(`${this.$root.apiURL}/contributions/authors`).then((res) => {

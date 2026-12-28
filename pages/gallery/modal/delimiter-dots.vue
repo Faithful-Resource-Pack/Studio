@@ -1,5 +1,5 @@
 <template>
-	<div class="d-flex flex-row align-center justify-center my-3">
+	<div class="d-flex flex-row align-center justify-center mt-3">
 		<v-btn
 			v-for="pack in packs"
 			:key="pack"

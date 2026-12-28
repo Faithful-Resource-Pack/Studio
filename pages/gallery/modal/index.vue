@@ -47,7 +47,8 @@
 					<div :style="$vuetify.breakpoint.mdAndUp && 'position: absolute; width: 100%'">
 						<!-- sticky header -->
 						<v-sheet style="position: sticky; top: 0; z-index: 202" class="mb-2">
-							<div :class="{ 'text-center pt-3': $vuetify.breakpoint.smAndDown }">
+							<!-- sum .pt-3 container + .pt-4 title in one go -->
+							<div :class="{ 'text-center pt-7': $vuetify.breakpoint.smAndDown }">
 								<h1 class="text-h4">{{ title }}</h1>
 								<p class="text--secondary">{{ subtitle }}</p>
 							</div>
