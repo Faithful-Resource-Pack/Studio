@@ -19,26 +19,20 @@
 						:no-data-text="$root.lang().gallery.modal.no_contributions"
 					>
 						<template #item.authors="{ value }">
-							<v-btn
-								x-small
-								icon
-								class="text--secondary mr-1"
-								@click="copySubmissionAuthors(value)"
-							>
+							<v-btn x-small icon class="text--secondary" @click="copySubmissionAuthors(value)">
 								<v-icon x-small>mdi-content-copy</v-icon>
 							</v-btn>
-							<a
-								v-for="(author, i) in value"
-								:key="author.id"
-								:href="`https://faithfulpack.net/user/${author.id}`"
-								target="_blank"
-								rel="noopener noreferrer"
-								class="text--primary"
-							>
+							<span v-for="(author, i) in value" :key="author.id">
 								<!-- doing this with .join would be easier but we need links to work -->
-								<span class="hover-underline">{{ author.username }}</span>
+								<a
+									:href="`https://faithfulpack.net/user/${author.id}`"
+									target="_blank"
+									rel="noopener noreferrer"
+									class="hover-underline text--primary"
+									>{{ author.username }}</a
+								>
 								<template v-if="i !== value.length - 1">, </template>
-							</a>
+							</span>
 						</template>
 					</v-data-table>
 				</v-col>
@@ -74,8 +68,8 @@ export default {
 			type: Object,
 			required: true,
 		},
-		discordIDtoName: {
-			type: Function,
+		idToUser: {
+			type: Object,
 			required: true,
 		},
 	},
@@ -132,7 +126,15 @@ export default {
 				.map((el) => ({
 					id: el.id,
 					date: this.$root.formatDate(el.date),
-					authors: el.authors.map((el) => ({ id: el, username: this.discordIDtoName(el) })),
+					authors: el.authors.map((id) => {
+						const user = this.idToUser[id];
+						if (user && user.username) return user;
+						return {
+							id,
+							username: this.$root.lang().gallery.error_message.user_anonymous,
+							uuid: "X-Steve",
+						};
+					}),
 				}));
 		},
 	},

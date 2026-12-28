@@ -86,11 +86,7 @@
 								{{ `${packToName[contrib.pack]} • ${$root.formatDate(contrib.date)}` }}
 							</v-list-item-title>
 							<v-list-item-subtitle>
-								{{
-									(contrib.authors || [])
-										.map((id) => discordIDtoName[id]?.username || id)
-										.join(", ")
-								}}
+								{{ (contrib.authors || []).map((id) => idToUser[id]?.username || id).join(", ") }}
 							</v-list-item-subtitle>
 						</v-list-item-content>
 					</v-list-item>
@@ -189,7 +185,7 @@ export default {
 			contributionsLoading: true,
 			contributions: [],
 			packToName: {},
-			discordIDtoName: {},
+			idToUser: {},
 		};
 	},
 	methods: {
@@ -214,11 +210,11 @@ export default {
 					}, {});
 				});
 
-			if (!Object.keys(this.discordIDtoName).length)
+			if (!Object.keys(this.idToUser).length)
 				axios
 					.get(`${this.$root.apiURL}/contributions/authors`)
 					.then((res) => {
-						this.discordIDtoName = res.data.reduce((acc, cur) => {
+						this.idToUser = res.data.reduce((acc, cur) => {
 							acc[cur.id] = cur;
 							return acc;
 						}, {});

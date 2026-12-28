@@ -45,7 +45,7 @@
 					:texture="texture"
 					:mojang="isMojang"
 					:contributions="lastContributions"
-					:discordIDtoName="discordIDtoName"
+					:idToUser="idToUser"
 					:ignoreList="ignoreList"
 				/>
 			</tippy-component>
@@ -94,8 +94,8 @@ export default {
 			required: false,
 			default: () => [],
 		},
-		discordIDtoName: {
-			type: Function,
+		idToUser: {
+			type: Object,
 			required: true,
 		},
 		shownColumns: {

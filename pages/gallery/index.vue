@@ -52,7 +52,7 @@
 				:animated="display.animated"
 				:sort="sort"
 				:ignoreList="ignoreList"
-				:discordIDtoName="discordIDtoName"
+				:idToUser="idToUser"
 				:shownColumns="shownColumns"
 				@open="openModal"
 				@openNewTab="openModalInNewTab"
@@ -63,7 +63,7 @@
 		<gallery-modal
 			v-model="modalOpen"
 			:textureID="modalTextureID"
-			:discordIDtoName="discordIDtoName"
+			:idToUser="idToUser"
 			:packToName="packToName"
 			:animated="display.animated"
 			:ignoreList="ignoreList"
@@ -130,7 +130,7 @@ export default {
 			// current results
 			textures: [],
 			// loaded contributors
-			authors: {},
+			idToUser: {},
 			// whether modal is open
 			modalOpen: false,
 			// object of pack id -> pack display name
@@ -175,9 +175,6 @@ export default {
 		},
 		closeModal() {
 			this.$router.push({ query: null });
-		},
-		discordIDtoName(d) {
-			return this.authors[d]?.username || this.$root.lang().gallery.error_message.user_anonymous;
 		},
 		startSearch() {
 			// the real search gets triggered from routing updates so we just start the route update
@@ -340,7 +337,7 @@ export default {
 		});
 
 		axios.get(`${this.$root.apiURL}/contributions/authors`).then((res) => {
-			this.authors = res.data.reduce((acc, cur) => {
+			this.idToUser = res.data.reduce((acc, cur) => {
 				acc[cur.id] = cur;
 				return acc;
 			}, {});

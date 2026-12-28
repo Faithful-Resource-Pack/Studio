@@ -1,5 +1,5 @@
 <template>
-	<div class="mx-auto overflow-auto pa-2">
+	<div class="overflow-auto pa-2">
 		<template v-if="loading">
 			<div v-for="group in skeletonGroups" :key="group[0]" class="d-flex flex-row pb-2 pb-sm-0">
 				<div v-for="pack in group" :key="pack" class="px-2 pb-sm-2">
@@ -25,9 +25,9 @@
 					>
 						<p>{{ $root.lang().gallery.error_message.texture_not_done }}</p>
 					</gallery-image>
-					<h2 class="text-center gallery-modal-caption mt-1">
+					<div class="gallery-modal-caption mt-1">
 						{{ pack.displayName }}
-					</h2>
+					</div>
 				</div>
 			</div>
 		</template>

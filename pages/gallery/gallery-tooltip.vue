@@ -60,13 +60,19 @@ export default {
 			required: false,
 			default: () => ({}),
 		},
-		discordIDtoName: {
-			type: Function,
+		idToUser: {
+			type: Object,
 			required: true,
 		},
 		ignoreList: {
 			type: Array,
 			required: true,
+		},
+	},
+	methods: {
+		discordIDToName(id) {
+			const user = idToUser[id];
+			return user?.username ?? this.$root.lang().gallery.error_message.user_anonymous;
 		},
 	},
 	computed: {

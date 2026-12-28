@@ -47,7 +47,7 @@
 							:textureID="textureObj.texture.id"
 							:contributions="textureObj.contributions"
 							:packToName="packToName"
-							:discordIDtoName="discordIDtoName"
+							:idToUser="idToUser"
 						/>
 						<animation-tab
 							v-else-if="tab === displayedTabs.animation"
@@ -90,8 +90,8 @@ export default {
 			required: false,
 			default: undefined,
 		},
-		discordIDtoName: {
-			type: Function,
+		idToUser: {
+			type: Object,
 			required: true,
 		},
 		// saves on duplicate code since it's already in the gallery page
@@ -235,6 +235,7 @@ $modal-image-size: 160px;
 
 .gallery-modal-caption,
 .skeleton-caption {
+	text-align: center;
 	max-width: $modal-image-size;
 	height: 48px;
 	font-size: 1em;
