@@ -1,6 +1,6 @@
 <template>
 	<div
-		class="d-flex flex-column pa-2 ga-4"
+		class="d-flex flex-column pa-3 ga-4"
 		:class="{ 'overflow-auto': $vuetify.breakpoint.smAndDown }"
 	>
 		<template v-if="loading">

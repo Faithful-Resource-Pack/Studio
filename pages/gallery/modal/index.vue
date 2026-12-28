@@ -40,15 +40,17 @@
 
 				<!-- grow content to fit dynamic height of images and overflow with scroll -->
 				<div
-					class="flex-grow-1 ma-2"
+					class="flex-grow-1 ma-3"
 					style="position: relative"
 					:class="{ 'overflow-y-auto': $vuetify.breakpoint.mdAndUp }"
 				>
 					<div :style="$vuetify.breakpoint.mdAndUp && 'position: absolute; width: 100%'">
 						<!-- sticky header -->
 						<v-sheet style="position: sticky; top: 0; z-index: 202" class="mb-2">
-							<h1 class="text-h4">{{ title }}</h1>
-							<p class="text--secondary">{{ subtitle }}</p>
+							<div :class="{ 'text-center': $vuetify.breakpoint.smAndDown }">
+								<h1 class="text-h4">{{ title }}</h1>
+								<p class="text--secondary">{{ subtitle }}</p>
+							</div>
 							<v-alert
 								v-if="isIgnored"
 								type="info"
@@ -59,7 +61,7 @@
 							>
 								{{ $root.lang().gallery.modal.ignored }}
 							</v-alert>
-							<v-tabs id="info-tabs" v-model="selectedTab" :show-arrows="false">
+							<v-tabs v-model="selectedTab" :grow="$vuetify.breakpoint.smAndDown">
 								<v-tabs-slider />
 								<v-tab v-for="tab in tabs" :key="tab.id" :disabled="tab.disabled">
 									{{ $root.lang().gallery.modal.tabs[tab.id] }}
