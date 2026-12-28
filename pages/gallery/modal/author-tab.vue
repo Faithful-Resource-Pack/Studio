@@ -140,6 +140,7 @@ export default {
 	},
 	computed: {
 		contributionsByPack() {
+			if (!Object.keys(this.packToName).length) return [];
 			return PACK_ORDER.map((pack) => ({
 				pack: this.packToName[pack],
 				contribs: this.filterContributions(pack),

@@ -129,7 +129,7 @@ export default {
 				group.map((pack) => ({
 					id: crypto.randomUUID(),
 					name: pack,
-					displayName: this.packToName[pack].name,
+					displayName: this.packToName[pack]?.name || pack,
 					image: this.textureObj.urls[pack],
 				})),
 			);
