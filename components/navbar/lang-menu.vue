@@ -13,8 +13,8 @@
 				<v-img
 					:src="`https://flagcdn.com/24x18/${lang.iso3166}.png`"
 					:srcset="`
-								https://flagcdn.com/32x24/${lang.iso3166}.png 2x,
-								https://flagcdn.com/48x36${lang.iso3166}.png 3x`"
+						https://flagcdn.com/32x24/${lang.iso3166}.png 2x,
+						https://flagcdn.com/48x36/${lang.iso3166}.png 3x`"
 					width="24"
 					height="18"
 				/>
