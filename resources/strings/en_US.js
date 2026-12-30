@@ -277,10 +277,8 @@ export default {
 		authors_copied_to_clipboard: "Texture submission authors copied to clipboard",
 		loading_message: "Loading gallery results…",
 		error_message: {
-			texture_not_done: "This texture is missing!",
+			texture_not_done: "%s has not been completed!",
 			user_anonymous: "Anonymous",
-			user_not_found: "Unknown user",
-			contribution_not_found: "No contributions found in database!",
 			search_failed: "Failed to search",
 		},
 		category: {

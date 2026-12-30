@@ -5,7 +5,7 @@
 			<h1 class="encased">{{ texture.name }}</h1>
 			<div class="encased">
 				<!-- always show contributions even if a texture is ignored/modded -->
-				<template v-if="lastContribution !== undefined">
+				<template v-if="hasContribution">
 					<p>
 						<v-icon small>{{ icon }}</v-icon>
 						{{ authors }}
@@ -54,11 +54,11 @@ export default {
 			type: Boolean,
 			required: true,
 		},
-		// passed as prop since you only need one request for every tooltip
-		contributions: {
+		// is required, but doesn't crash if contributions aren't loaded yet
+		contribution: {
 			type: Object,
 			required: false,
-			default: () => ({}),
+			default: undefined,
 		},
 		idToUser: {
 			type: Object,
@@ -76,23 +76,22 @@ export default {
 		},
 	},
 	computed: {
-		lastContribution() {
-			return this.contributions[this.texture.textureID];
+		hasContribution() {
+			return this.contribution !== undefined;
 		},
 		authors() {
-			if (this.lastContribution === undefined) return "";
 			return (
-				this.lastContribution.authors
+				this.contribution.authors
 					// nbsp so users with spaces don't get wrapped
 					.map((d) => this.discordIDtoName(d).replace(/\s/gm, "\u00A0"))
 					.join(", ")
 			);
 		},
 		date() {
-			return this.$root.formatDate(this.lastContribution.date);
+			return this.$root.formatDate(this.contribution.date);
 		},
 		icon() {
-			return this.lastContribution.authors.length === 1 ? "mdi-account" : "mdi-account-multiple";
+			return this.contribution.authors.length === 1 ? "mdi-account" : "mdi-account-multiple";
 		},
 		// can be changed if we ever find a better way to handle this
 		modded() {

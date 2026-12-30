@@ -49,7 +49,7 @@
 				v-else
 				:textures="textures"
 				:pack="search.pack"
-				:animated="display.animated"
+				:playAnimations="display.playAnimations"
 				:sort="sort"
 				:ignoreList="ignoreList"
 				:idToUser="idToUser"
@@ -65,7 +65,7 @@
 			:textureID="modalTextureID"
 			:idToUser="idToUser"
 			:packToName="packToName"
-			:animated="display.animated"
+			:playAnimations="display.playAnimations"
 			:ignoreList="ignoreList"
 			@share="copyShareURL"
 			@close="closeModal"
@@ -113,7 +113,7 @@ export default {
 				// whether the page should be stretched to the full width
 				stretched: localStorage.getItem(STRETCHED_KEY) === "true",
 				// whether to show animated textures
-				animated: localStorage.getItem(ANIMATED_KEY) !== "false",
+				playAnimations: localStorage.getItem(ANIMATED_KEY) !== "false",
 				// number of columns you want to display
 				columns: Number(localStorage.getItem(COLUMN_KEY) || 8),
 			},
@@ -317,7 +317,7 @@ export default {
 		"display.stretched"(n) {
 			localStorage.setItem(STRETCHED_KEY, n);
 		},
-		"display.animated"(n) {
+		"display.playAnimations"(n) {
 			localStorage.setItem(ANIMATED_KEY, n);
 		},
 		sort(n) {

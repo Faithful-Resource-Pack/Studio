@@ -17,25 +17,23 @@
 				</div>
 			</template>
 			<template v-else>
-				<div v-for="group in imageGroups" :key="group[0].id" class="d-flex flex-row ga-4">
-					<div v-for="pack in group" :key="pack.id">
+				<div v-for="group in imageGroups" :key="group[0].key" class="d-flex flex-row ga-4">
+					<div v-for="pack in group" :key="pack.key">
 						<gallery-image
-							:id="pack.name"
-							:ref="`image-${pack.name}`"
-							modal
+							:id="pack.id"
+							:ref="`image-${pack.id}`"
+							class="gallery-modal-image"
 							:src="pack.image"
 							:alt="partialImageAlt.replace('%PACK%', pack.name)"
-							:textureID="textureObj.texture.id"
+							:texture="textureObj.texture"
 							:ignoreList="ignoreList"
-							:animated="animated"
+							:playAnimations="playAnimations"
 							:mcmeta="textureObj.mcmeta"
 							@click="openFullscreenPreview(pack.image)"
 							@loaded="countLoaded"
-						>
-							<p>{{ $root.lang().gallery.error_message.texture_not_done }}</p>
-						</gallery-image>
+						/>
 						<div class="gallery-modal-caption mt-1">
-							{{ pack.displayName }}
+							{{ pack.name }}
 						</div>
 					</div>
 				</div>
@@ -50,6 +48,7 @@
 			size="16px"
 			@click="scrollTo"
 		/>
+
 		<fullscreen-preview v-model="previewOpen" :src="clickedImage" :aspect-ratio="1 / 1" texture />
 	</div>
 </template>
@@ -97,7 +96,7 @@ export default {
 			type: Object,
 			required: true,
 		},
-		animated: {
+		playAnimations: {
 			type: Boolean,
 			required: false,
 			default: true,
@@ -152,12 +151,11 @@ export default {
 		},
 		imageGroups() {
 			if (this.loading) return [];
-
 			return this.packs.map((group) =>
 				group.map((pack) => ({
-					id: crypto.randomUUID(),
-					name: pack,
-					displayName: this.packToName[pack]?.name || pack,
+					key: crypto.randomUUID(),
+					id: pack,
+					name: this.packToName[pack]?.name || pack,
 					image: this.textureObj.urls[pack],
 				})),
 			);
@@ -171,7 +169,7 @@ export default {
 	watch: {
 		imageGroups() {
 			this.$nextTick(() => {
-				for (const ref of Object.values(this.$refs).filter((r) => Array.isArray(r)))
+				for (const ref of Object.values(this.$refs).filter((r) => Array.isArray(r) && r.length))
 					this.observer.observe(ref[0].$el);
 			});
 		},
@@ -208,21 +206,14 @@ $image-mobile-margin: 15vw;
 	margin: calc($image-mobile-margin / 2) $image-mobile-margin 0 $image-mobile-margin;
 }
 
-.gallery-modal-texture,
+.gallery-modal-image,
 .gallery-modal-skeleton {
 	height: var(--modal-image-size);
 	width: var(--modal-image-size);
-	position: relative;
-	background-size: cover;
-	background-position: center;
 	scroll-snap-align: start;
 }
 
-.theme--dark .gallery-modal-texture {
-	background: url(/resources/transparency.png) center / 100% no-repeat;
-}
-
-.gallery-modal-texture > *,
+.gallery-modal-image > *,
 .gallery-modal-skeleton > * {
 	position: absolute;
 	height: var(--modal-image-size);

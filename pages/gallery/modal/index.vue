@@ -34,7 +34,7 @@
 					:textureObj="textureObj"
 					:loading="loading"
 					:packToName="packToName"
-					:animated="animated"
+					:playAnimations="playAnimations"
 					:ignoreList="ignoreList"
 				/>
 
@@ -49,8 +49,14 @@
 						<v-sheet style="position: sticky; top: 0; z-index: 202" class="mb-2">
 							<!-- sum .pt-3 container + .pt-4 title in one go -->
 							<div :class="{ 'text-center pt-7': $vuetify.breakpoint.smAndDown }">
-								<h1 class="text-h4">{{ title }}</h1>
-								<p class="text--secondary">{{ subtitle }}</p>
+								<template v-if="loading">
+									<v-skeleton-loader type="heading" />
+									<v-skeleton-loader type="text" class="mt-2" style="width: 50%" />
+								</template>
+								<template v-else>
+									<h1 class="text-h4">{{ textureObj.texture.name }}</h1>
+									<p class="text--secondary">{{ textureObj.texture.tags.join(", ") }}</p>
+								</template>
 							</div>
 							<v-alert
 								v-if="isIgnored"
@@ -132,7 +138,7 @@ export default {
 			type: Object,
 			required: true,
 		},
-		animated: {
+		playAnimations: {
 			type: Boolean,
 			required: false,
 			default: true,
@@ -173,10 +179,6 @@ export default {
 			if (this.error) return this.$root.lang().gallery.error_message.search_failed;
 			if (this.loading) return this.$root.lang().global.loading;
 			return `[#${this.textureID}] ${this.textureObj.texture.name}`;
-		},
-		subtitle() {
-			if (this.error || this.loading) return "";
-			return this.textureObj.texture.tags.join(", ");
 		},
 		isIgnored() {
 			if (this.loading) return false;

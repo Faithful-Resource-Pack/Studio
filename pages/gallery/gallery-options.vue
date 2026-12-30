@@ -83,7 +83,7 @@
 			</v-col>
 			<v-col cols="12" :sm="stretchable ? 3 : 6">
 				<v-switch
-					v-model="currentDisplay.animated"
+					v-model="currentDisplay.playAnimations"
 					:label="$root.lang().gallery.animated_switcher"
 					hide-details
 				/>

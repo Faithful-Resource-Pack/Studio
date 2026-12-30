@@ -1,41 +1,39 @@
 <template>
-	<div
-		:class="{ 'gallery-modal-texture': modal }"
-		:style="!exists && { background: 'rgba(0,0,0,0.3)' }"
-	>
-		<!-- send click events back to caller -->
+	<div class="gallery-image-container">
 		<gallery-animation
-			v-if="animated && exists && hasAnimation"
+			v-if="exists && playAnimations && isAnimated"
 			ref="animation"
-			class="gallery-texture-image"
+			class="gallery-image"
 			:src="imageURL"
-			:mcmeta="animation"
+			:mcmeta="mcmeta"
 			:isTiled="imageURL.includes('_flow')"
 			@click="$emit('click')"
-			@loaded="(val) => $emit('loaded', val)"
+			@error="onTextureMissing"
+			@loaded="(loaded) => $emit('loaded', loaded)"
 		/>
 		<img
-			v-if="exists"
-			v-show="!hasAnimation || !animated"
-			ref="imageRef"
-			class="gallery-texture-image gallery-animated-image"
+			v-else-if="exists"
+			class="gallery-image"
 			:src="imageURL"
 			:alt="alt"
 			@click="$emit('click')"
-			@error="textureNotFound"
+			@error="onTextureMissing"
 		/>
-		<div v-else class="not-done">
-			<slot />
+		<div v-else class="not-done d-flex flex-column align-center justify-center text-center pa-2">
+			<!-- h2 is most semantic (h1 is page title for both grid/modal) -->
+			<h3 class="not-done-id">#{{ texture.id }}</h3>
+
+			<!-- https://stackoverflow.com/a/6316913/20327257, replace to be done inline for some reason -->
+			<span class="not-done-description">
+				{{ notDoneString.replace("%s", texture.name.replace(/_/g, "_&#8203;")) }}
+			</span>
 		</div>
 	</div>
 </template>
 
 <script>
-import axios from "axios";
-
 import GalleryAnimation from "./gallery-animation.vue";
 
-// separate component to track state more easily
 export default {
 	name: "gallery-image",
 	components: {
@@ -51,11 +49,11 @@ export default {
 			required: false,
 			default: "",
 		},
-		textureID: {
-			type: String,
+		texture: {
+			type: Object,
 			required: true,
 		},
-		animated: {
+		playAnimations: {
 			type: Boolean,
 			required: false,
 			default: true,
@@ -65,19 +63,8 @@ export default {
 			required: false,
 			default: null,
 		},
-		modal: {
-			type: Boolean,
-			required: false,
-			default: false,
-		},
 		// saves a request on every gallery image to provide it once
 		ignoreList: {
-			type: Array,
-			required: false,
-			default: () => [],
-		},
-		// used to determine if the texture is animated
-		animatedTextures: {
 			type: Array,
 			required: false,
 			default: () => [],
@@ -88,81 +75,54 @@ export default {
 		return {
 			exists: true,
 			imageURL: this.src,
-			imageRef: null,
-			hasAnimation: false,
-			animation: {},
 		};
 	},
 	methods: {
-		textureNotFound() {
+		onTextureMissing() {
 			// fall back to default if ignored (simulates default behavior)
-			// + fetch animation if it exists
-			if (this.isIgnored) {
-				this.imageURL = `${this.$root.apiURL}/textures/${this.textureID}/url/default/latest`;
-				this.fetchAnimation();
-				return;
-			}
-
+			if (this.isIgnored)
+				this.imageURL = `${this.$root.apiURL}/textures/${this.texture.id}/url/default/latest`;
 			// if not ignored, texture hasn't been made
-			this.exists = false;
-		},
-		fetchAnimation() {
-			// avoid fetching if already provided
-			if (this.mcmeta && this.mcmeta.animation) {
-				this.hasAnimation = true;
-				this.animation = this.mcmeta;
-				return;
-			}
-
-			if (this.animatedTextures.length && !this.animatedTextures.includes(this.textureID)) {
-				this.hasAnimation = false;
-				return;
-			}
-
-			axios
-				.get(`${this.$root.apiURL}/textures/${this.textureID}/mcmeta`)
-				.then((res) => {
-					if (res.data.animation) {
-						this.hasAnimation = true;
-						this.animation = res.data;
-						return;
-					}
-					this.hasAnimation = false;
-				})
-				.catch((err) => {
-					this.hasAnimation = false;
-					console.error(err);
-				});
+			else this.exists = false;
 		},
 		reset() {
 			this.$refs.animation?.resetCurrentTick();
 		},
 	},
 	computed: {
+		isAnimated() {
+			return this.mcmeta && this.mcmeta.animation;
+		},
 		isIgnored() {
 			return this.ignoreList.some((el) => this.src.includes(el));
 		},
-	},
-	watch: {
-		animatedTextures() {
-			this.fetchAnimation();
+		notDoneString() {
+			return this.$root.lang().gallery.error_message.texture_not_done;
 		},
 	},
 	created() {
-		const image = new Image();
-
-		image.src = this.src;
-		image.onload = () => void this.fetchAnimation();
-		image.onerror = () => void this.textureNotFound();
-
-		// always emit loaded if not animated
-		if (!this.animated || !this.exists || !this.hasAnimation) this.$emit("loaded", false);
+		// emit loaded immediately if not animating textures
+		if (!this.playAnimations) this.$emit("loaded", false);
 	},
 };
 </script>
 
 <style lang="scss">
-.gallery-texture-image {
+.theme--light .gallery-image-container {
+	background: url(/resources/transparency-light.png) center / 100% no-repeat;
+}
+.theme--dark .gallery-image-container {
+	background: url(/resources/transparency.png) center / 100% no-repeat;
+}
+
+.gallery-image-container {
+	position: relative;
+	background-size: cover;
+	background-position: center;
+	aspect-ratio: 1 !important;
+}
+
+.gallery-image {
 	position: absolute;
 	top: 0;
 	left: 0;
@@ -170,33 +130,31 @@ export default {
 	width: 100%;
 	object-fit: contain;
 	image-rendering: pixelated;
-}
-
-.gallery-texture-image:hover,
-.gallery-texture-image:active {
 	cursor: pointer;
 }
 
-.gallery-animated-image {
-	aspect-ratio: 1;
+// effectively reduce opacity of checkered background by adding translucent overlay
+.theme--light .not-done {
+	background: rgba(255, 255, 255, 0.7);
+}
+.theme--dark .not-done {
+	background: rgba(39, 39, 39, 0.7);
 }
 
 .not-done {
-	// text as centered columns
-	display: flex;
-	flex-flow: column nowrap;
-	justify-content: center;
-	align-items: center;
-	padding: 0.25rem;
-	text-align: center;
-	aspect-ratio: 1;
-	word-wrap: break-word;
-	white-space: pre-wrap;
 	word-break: break-word;
+	overflow: hidden;
+
+	// https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries#container_query_length_units
+	container-type: inline-size;
 }
 
-// makes sure content is actually centered
-.not-done :last-child {
-	margin-bottom: 0;
+// size text based on container so it looks good at any grid size/modal layout
+.not-done-id {
+	font-size: 25cqw;
+}
+
+.not-done-description {
+	font-size: 10cqw;
 }
 </style>

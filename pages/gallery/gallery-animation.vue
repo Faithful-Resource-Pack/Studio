@@ -35,7 +35,7 @@ export default {
 			default: false,
 		},
 	},
-	emits: ["click", "loaded"],
+	emits: ["click", "error", "loaded"],
 	data() {
 		return {
 			canvasRef: null,
@@ -75,7 +75,7 @@ export default {
 
 			img.onerror = () => {
 				this.image = null;
-				this.$emit("loaded", false);
+				this.$emit("error");
 			};
 		},
 		/**
