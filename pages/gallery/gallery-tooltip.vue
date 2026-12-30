@@ -54,7 +54,7 @@ export default {
 			type: Boolean,
 			required: true,
 		},
-		// is required, but doesn't crash if contributions aren't loaded yet
+		// is required, but shouldn't crash if contributions aren't loaded yet
 		contribution: {
 			type: Object,
 			required: false,
@@ -64,9 +64,10 @@ export default {
 			type: Object,
 			required: true,
 		},
-		ignoreList: {
-			type: Array,
-			required: true,
+		ignored: {
+			type: Boolean,
+			required: false,
+			default: false,
 		},
 	},
 	methods: {
@@ -96,9 +97,6 @@ export default {
 		// can be changed if we ever find a better way to handle this
 		modded() {
 			return this.texture.tags.includes("Modded");
-		},
-		ignored() {
-			return this.ignoreList.some((el) => this.texture.url.includes(el));
 		},
 	},
 };

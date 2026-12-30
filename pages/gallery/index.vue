@@ -51,7 +51,7 @@
 				:pack="search.pack"
 				:playAnimations="display.playAnimations"
 				:sort="sort"
-				:ignoreList="ignoreList"
+				:checkIgnored="checkIgnored"
 				:idToUser="idToUser"
 				:shownColumns="shownColumns"
 				@open="openModal"
@@ -63,10 +63,10 @@
 		<gallery-modal
 			v-model="modalOpen"
 			:textureID="modalTextureID"
+			:playAnimations="display.playAnimations"
 			:idToUser="idToUser"
 			:packToName="packToName"
-			:playAnimations="display.playAnimations"
-			:ignoreList="ignoreList"
+			:checkIgnored="checkIgnored"
 			@share="copyShareURL"
 			@close="closeModal"
 		/>
@@ -175,6 +175,9 @@ export default {
 		},
 		closeModal() {
 			this.$router.push({ query: null });
+		},
+		checkIgnored(imageURL) {
+			return this.ignoreList.some((el) => imageURL.includes(el));
 		},
 		startSearch() {
 			// the real search gets triggered from routing updates so we just start the route update

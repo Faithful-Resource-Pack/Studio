@@ -33,9 +33,9 @@
 				<image-display
 					:textureObj="textureObj"
 					:loading="loading"
-					:packToName="packToName"
 					:playAnimations="playAnimations"
-					:ignoreList="ignoreList"
+					:packToName="packToName"
+					:ignored="ignored"
 				/>
 
 				<!-- grow content to fit dynamic height of images and overflow with scroll -->
@@ -59,7 +59,7 @@
 								</template>
 							</div>
 							<v-alert
-								v-if="isIgnored"
+								v-if="ignored"
 								type="info"
 								text
 								color="primary"
@@ -129,25 +129,24 @@ export default {
 			required: false,
 			default: undefined,
 		},
-		idToUser: {
-			type: Object,
-			required: true,
-		},
-		// saves on duplicate code since it's already in the gallery page
-		packToName: {
-			type: Object,
-			required: true,
-		},
 		playAnimations: {
 			type: Boolean,
 			required: false,
 			default: true,
 		},
-		// ignore list provided (already filtered by edition)
-		ignoreList: {
-			type: Array,
-			required: false,
-			default: () => [],
+		// get mapping utilities since they're needed for the main page anyways
+		// todo: look into converting these into a shared gallery store
+		idToUser: {
+			type: Object,
+			required: true,
+		},
+		packToName: {
+			type: Object,
+			required: true,
+		},
+		checkIgnored: {
+			type: Function,
+			required: true,
 		},
 	},
 	emits: ["input", "close", "share"],
@@ -180,10 +179,8 @@ export default {
 			if (this.loading) return this.$root.lang().global.loading;
 			return `[#${this.textureID}] ${this.textureObj.texture.name}`;
 		},
-		isIgnored() {
-			if (this.loading) return false;
-			const url = Object.values(this.textureObj.urls)[0];
-			return this.ignoreList.some((el) => url.includes(el));
+		ignored() {
+			return !this.loading && this.checkIgnored(Object.values(this.textureObj.urls)[0]);
 		},
 		tabs() {
 			return [
@@ -194,7 +191,7 @@ export default {
 				{
 					id: "authors",
 					// any available contributions can still be shown if exists
-					disabled: this.isIgnored && !this.textureObj.contributions.length,
+					disabled: this.ignored && !this.textureObj.contributions.length,
 				},
 				{
 					id: "animation",

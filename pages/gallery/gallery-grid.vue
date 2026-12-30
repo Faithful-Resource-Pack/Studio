@@ -20,9 +20,9 @@
 						:src="texture.url"
 						:alt="texture.name"
 						:texture="{ id: texture.textureID, name: texture.name }"
-						:ignoreList="ignoreList"
-						:playAnimations="playAnimations"
 						:mcmeta="texture.mcmeta"
+						:ignored="checkIgnored(texture.url)"
+						:playAnimations="playAnimations"
 					/>
 					<v-btn
 						class="gallery-share"
@@ -42,8 +42,8 @@
 					:texture="texture"
 					:mojang="isMojang"
 					:contribution="lastContributions?.[texture.textureID]"
+					:ignored="checkIgnored(texture.url)"
 					:idToUser="idToUser"
-					:ignoreList="ignoreList"
 				/>
 			</tippy-component>
 		</div>
@@ -86,10 +86,9 @@ export default {
 			type: String,
 			required: true,
 		},
-		ignoreList: {
-			type: Array,
-			required: false,
-			default: () => [],
+		checkIgnored: {
+			type: Function,
+			required: true,
 		},
 		idToUser: {
 			type: Object,

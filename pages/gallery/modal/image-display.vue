@@ -26,15 +26,13 @@
 							:src="pack.image"
 							:alt="partialImageAlt.replace('%PACK%', pack.name)"
 							:texture="textureObj.texture"
-							:ignoreList="ignoreList"
-							:playAnimations="playAnimations"
 							:mcmeta="textureObj.mcmeta"
 							@click="openFullscreenPreview(pack.image)"
+							:ignored="ignored"
+							:playAnimations="playAnimations"
 							@loaded="countLoaded"
 						/>
-						<div class="gallery-modal-caption mt-1">
-							{{ pack.name }}
-						</div>
+						<div class="gallery-modal-caption mt-1">{{ pack.name }}</div>
 					</div>
 				</div>
 			</template>
@@ -83,28 +81,28 @@ export default {
 		DelimiterDots,
 	},
 	props: {
+		textureObj: {
+			type: Object,
+			required: true,
+		},
 		loading: {
 			type: Boolean,
 			required: false,
 			default: false,
 		},
-		textureObj: {
-			type: Object,
-			required: true,
-		},
-		packToName: {
-			type: Object,
-			required: true,
+		ignored: {
+			type: Boolean,
+			required: false,
+			default: false,
 		},
 		playAnimations: {
 			type: Boolean,
 			required: false,
 			default: true,
 		},
-		ignoreList: {
-			type: Array,
-			required: false,
-			default: () => [],
+		packToName: {
+			type: Object,
+			required: true,
 		},
 	},
 	data() {
@@ -117,9 +115,9 @@ export default {
 		};
 	},
 	methods: {
-		countLoaded(loaded) {
+		countLoaded(success) {
 			// if image errored ignore it
-			if (!loaded) return;
+			if (!success) return;
 
 			// reset the other frames until synced
 			clearTimeout(this.loadedTimeout);
@@ -151,9 +149,10 @@ export default {
 		},
 		imageGroups() {
 			if (this.loading) return [];
-			return this.packs.map((group) =>
-				group.map((pack) => ({
-					key: crypto.randomUUID(),
+			return this.packs.map((group, i) =>
+				group.map((pack, j) => ({
+					// packs can be repeated so we need to guarantee key uniqueness with position
+					key: `${pack}-${i}-${j}`,
 					id: pack,
 					name: this.packToName[pack]?.name || pack,
 					image: this.textureObj.urls[pack],

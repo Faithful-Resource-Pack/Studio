@@ -53,21 +53,20 @@ export default {
 			type: Object,
 			required: true,
 		},
-		playAnimations: {
-			type: Boolean,
-			required: false,
-			default: true,
-		},
 		mcmeta: {
 			type: Object,
 			required: false,
 			default: null,
 		},
-		// saves a request on every gallery image to provide it once
-		ignoreList: {
-			type: Array,
+		ignored: {
+			type: Boolean,
 			required: false,
-			default: () => [],
+			default: false,
+		},
+		playAnimations: {
+			type: Boolean,
+			required: false,
+			default: true,
 		},
 	},
 	emits: ["click", "loaded"],
@@ -79,10 +78,9 @@ export default {
 	},
 	methods: {
 		onTextureMissing() {
-			// fall back to default if ignored (simulates default behavior)
-			if (this.isIgnored)
+			// only fall back to default on error (keep if texture exists despite being ignored)
+			if (this.ignored)
 				this.imageURL = `${this.$root.apiURL}/textures/${this.texture.id}/url/default/latest`;
-			// if not ignored, texture hasn't been made
 			else this.exists = false;
 		},
 		reset() {
@@ -92,9 +90,6 @@ export default {
 	computed: {
 		isAnimated() {
 			return this.mcmeta && this.mcmeta.animation;
-		},
-		isIgnored() {
-			return this.ignoreList.some((el) => this.src.includes(el));
 		},
 		notDoneString() {
 			return this.$root.lang().gallery.error_message.texture_not_done;
