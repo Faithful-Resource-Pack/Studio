@@ -7,7 +7,7 @@
 			:src="imageURL"
 			:mcmeta="mcmeta"
 			:isTiled="imageURL.includes('_flow')"
-			@click="$emit('click')"
+			@click="$emit('click', imageURL)"
 			@error="onTextureMissing"
 			@loaded="(loaded) => $emit('loaded', loaded)"
 		/>
@@ -16,7 +16,7 @@
 			class="gallery-image"
 			:src="imageURL"
 			:alt="alt"
-			@click="$emit('click')"
+			@click="$emit('click', imageURL)"
 			@error="onTextureMissing"
 		/>
 		<div v-else class="not-done d-flex flex-column align-center justify-center text-center pa-2">

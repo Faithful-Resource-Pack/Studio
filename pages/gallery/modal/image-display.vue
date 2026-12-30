@@ -27,9 +27,9 @@
 							:alt="partialImageAlt.replace('%PACK%', pack.name)"
 							:texture="textureObj.texture"
 							:mcmeta="textureObj.mcmeta"
-							@click="openFullscreenPreview(pack.image)"
 							:ignored="ignored"
 							:playAnimations="playAnimations"
+							@click="openFullscreenPreview"
 							@loaded="countLoaded"
 						/>
 						<div class="gallery-modal-caption mt-1">{{ pack.name }}</div>
