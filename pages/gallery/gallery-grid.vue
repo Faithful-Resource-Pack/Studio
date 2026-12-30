@@ -102,12 +102,9 @@ export default {
 	emits: ["open", "openNewTab", "share"],
 	data() {
 		return {
-			width: 0,
 			loadedContributions: {},
 			// number of displayed results
 			displayedResults: 1,
-			// must maintain static references to listeners for unmounting
-			resizeListener: () => {},
 		};
 	},
 	methods: {
@@ -150,8 +147,7 @@ export default {
 			return this.shownColumns > 8;
 		},
 		lastContributions() {
-			if (this.isMojang) return undefined;
-			return this.loadedContributions[this.pack];
+			return this.isMojang ? undefined : this.loadedContributions[this.pack];
 		},
 	},
 	created() {
@@ -166,18 +162,6 @@ export default {
 
 		// start off with more results than page increment for tall monitors
 		this.displayedResults = this.pageLength * 3;
-	},
-	mounted() {
-		// initialize callback references (they need to be the same for unmounting)
-		this.resizeListener = () => {
-			this.width = this.$el.clientWidth;
-		};
-
-		window.addEventListener("resize", this.resizeListener);
-		this.resizeListener();
-	},
-	destroyed() {
-		window.removeEventListener("resize", this.resizeListener);
 	},
 };
 </script>
