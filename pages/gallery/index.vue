@@ -124,7 +124,7 @@ export default {
 				edition: "java",
 				search: null,
 			},
-			sort: localStorage.getItem(SORT_KEY) || "nameAsc",
+			sort: localStorage.getItem(SORT_KEY) || "contribDesc",
 			// how long a request took
 			timer: { start: null, end: null },
 			// whether modal is open
