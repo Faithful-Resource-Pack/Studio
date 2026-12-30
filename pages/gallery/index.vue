@@ -193,7 +193,7 @@ export default {
 			// annoyingly the api endpoint and app route order the params differently
 			const { pack, edition, version, tag, search } = this.search;
 			let route = `/gallery/${edition}/${pack}/${version}/${tag}`;
-			if (search) route += `/${search.replace(/ /g, "_")}`;
+			if (search) route += `/${search.trim().replace(/ /g, "_")}`;
 			if (this.modalTextureID !== undefined) route += `?show=${this.modalTextureID}`;
 
 			if (this.$route.path === route) return; // new search is the same as before
