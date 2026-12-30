@@ -121,8 +121,8 @@ export default {
 	position: absolute;
 	top: 0;
 	left: 0;
-	height: 100%;
 	width: 100%;
+	height: 100%;
 	object-fit: contain;
 	image-rendering: pixelated;
 	cursor: pointer;
@@ -137,6 +137,8 @@ export default {
 }
 
 .not-done {
+	width: 100%;
+	height: 100%;
 	word-break: break-word;
 	overflow: hidden;
 
