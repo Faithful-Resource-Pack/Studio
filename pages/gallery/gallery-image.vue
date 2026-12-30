@@ -21,7 +21,7 @@
 		/>
 		<div v-else class="not-done d-flex flex-column align-center justify-center text-center pa-2">
 			<!-- h2 is most semantic (h1 is page title for both grid/modal) -->
-			<h3 class="not-done-id">#{{ texture.id }}</h3>
+			<h2 class="not-done-id">#{{ texture.id }}</h2>
 
 			<!-- https://stackoverflow.com/a/6316913/20327257, replace to be done inline for some reason -->
 			<span class="not-done-description">
