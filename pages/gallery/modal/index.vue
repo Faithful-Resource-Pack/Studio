@@ -29,7 +29,7 @@
 		<!-- don't vertically center page on mobile so expanders on tall phones don't shift the screen up -->
 		<div v-else class="d-flex align-start align-md-center justify-center flex-grow-1">
 			<!-- add margins on xl screens (like dashboard) but every other screen uses full width -->
-			<div class="d-flex flex-md-row flex-column ma-4 gx-4" style="width: 100%; max-width: 1440px">
+			<div class="d-flex flex-md-row flex-column ma-4 gx-8" style="width: 100%; max-width: 1440px">
 				<image-display
 					:textureObj="textureObj"
 					:loading="loading"

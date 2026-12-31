@@ -14,11 +14,11 @@
 				<v-btn icon :title="$root.lang().global.btn.close" @click.stop="closeModal">
 					<v-icon>mdi-close</v-icon>
 				</v-btn>
-				<v-toolbar-title v-if="loading">
+				<v-toolbar-title v-if="loading" class="pl-2">
 					{{ $root.lang().global.loading }}
 					<v-progress-circular indeterminate size="25" width="3" class="ml-2" />
 				</v-toolbar-title>
-				<v-toolbar-title v-else-if="title">{{ title }}</v-toolbar-title>
+				<v-toolbar-title v-else-if="title" class="pl-2">{{ title }}</v-toolbar-title>
 				<v-spacer v-if="$slots.toolbar" />
 				<slot name="toolbar" />
 			</v-toolbar>
