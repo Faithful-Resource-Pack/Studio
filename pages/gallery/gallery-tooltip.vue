@@ -1,11 +1,11 @@
 <template>
 	<div class="gallery-tooltip">
 		<div class="gallery-tooltip-texture">
-			<span class="gallery-tooltip-id">#{{ texture.textureID }}</span>
+			<span class="gallery-tooltip-id">#{{ texture.id }}</span>
 			<h1 class="encased">{{ texture.name }}</h1>
 			<div class="encased">
 				<!-- always show contributions even if a texture is ignored/modded -->
-				<template v-if="hasContribution">
+				<template v-if="contribution !== null">
 					<p>
 						<v-icon small>{{ icon }}</v-icon>
 						{{ authors }}
@@ -54,11 +54,10 @@ export default {
 			type: Boolean,
 			required: true,
 		},
-		// is required, but shouldn't crash if contributions aren't loaded yet
 		contribution: {
 			type: Object,
 			required: false,
-			default: undefined,
+			default: null,
 		},
 		idToUser: {
 			type: Object,
@@ -77,10 +76,8 @@ export default {
 		},
 	},
 	computed: {
-		hasContribution() {
-			return this.contribution !== undefined;
-		},
 		authors() {
+			if (!this.contribution) return "";
 			return (
 				this.contribution.authors
 					// nbsp so users with spaces don't get wrapped
@@ -89,12 +86,13 @@ export default {
 			);
 		},
 		date() {
+			if (!this.contribution) return "";
 			return this.$root.formatDate(this.contribution.date);
 		},
 		icon() {
-			return this.contribution.authors.length === 1 ? "mdi-account" : "mdi-account-multiple";
+			return this.contribution?.authors.length === 1 ? "mdi-account" : "mdi-account-multiple";
 		},
-		// can be changed if we ever find a better way to handle this
+		// there's probably a better way to do this but it seems to work lol
 		modded() {
 			return this.texture.tags.includes("Modded");
 		},

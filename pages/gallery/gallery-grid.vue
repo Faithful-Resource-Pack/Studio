@@ -7,19 +7,18 @@
 		<!-- sort method in key ensures rerenders change the image (this took me an hour to figure out) -->
 		<div
 			v-for="texture in displayedTextures"
-			:key="sort + texture.textureID"
+			:key="sort + texture.id"
 			class="gallery-grid-image"
-			@click.exact.stop="$emit('open', texture.textureID)"
-			@click.exact.middle.stop="$emit('openNewTab', texture.textureID)"
-			@click.exact.meta.stop="$emit('openNewTab', texture.textureID)"
+			@click.exact.stop="$emit('open', texture.id)"
+			@click.exact.middle.stop="$emit('openNewTab', texture.id)"
+			@click.exact.meta.stop="$emit('openNewTab', texture.id)"
 		>
-			<tippy-component :to="texture.id" placement="right-start" maxWidth="350px">
+			<tippy-component placement="right-start" maxWidth="350px">
 				<template #trigger>
-					<!-- hack for grid using texture.textureID but modal using texture.id -->
 					<gallery-image
 						:src="texture.url"
 						:alt="texture.name"
-						:texture="{ id: texture.textureID, name: texture.name }"
+						:texture="texture"
 						:mcmeta="texture.mcmeta"
 						:ignored="checkIgnored(texture.url)"
 						:playAnimations="playAnimations"
@@ -32,7 +31,7 @@
 						plain
 						icon
 						:title="$root.lang().gallery.share"
-						@click.stop="$emit('share', texture.textureID)"
+						@click.stop="$emit('share', texture.id)"
 					>
 						<v-icon :small="useSmallShare">mdi-share-variant</v-icon>
 					</v-btn>
@@ -41,7 +40,7 @@
 				<gallery-tooltip
 					:texture="texture"
 					:mojang="isMojang"
-					:contribution="lastContributions?.[texture.textureID]"
+					:contribution="texture.contribution"
 					:ignored="checkIgnored(texture.url)"
 					:idToUser="idToUser"
 				/>
@@ -51,8 +50,6 @@
 </template>
 
 <script>
-import axios from "axios";
-
 import InfiniteScroller from "@layouts/infinite-scroller.vue";
 import GalleryTooltip from "./gallery-tooltip.vue";
 import GalleryImage from "./gallery-image.vue";
@@ -102,8 +99,6 @@ export default {
 	emits: ["open", "openNewTab", "share"],
 	data() {
 		return {
-			loadedContributions: {},
-			// number of displayed results
 			displayedResults: 1,
 		};
 	},
@@ -127,13 +122,13 @@ export default {
 			const methods = {
 				nameDesc: (a, b) => b.name.localeCompare(a.name),
 				nameAsc: (a, b) => a.name.localeCompare(b.name),
-				idDesc: (a, b) => Number(b.textureID) - Number(a.textureID),
-				idAsc: (a, b) => Number(a.textureID) - Number(b.textureID),
+				idDesc: (a, b) => Number(b.id) - Number(a.id),
+				idAsc: (a, b) => Number(a.id) - Number(b.id),
 				contribDesc: (a, b) => {
-					if (!this.lastContributions) return methods.nameAsc(a, b);
+					if (this.isMojang) return methods.nameAsc(a, b);
 					// later date wins (if the pack has no contributions put them at end)
-					const aContrib = this.lastContributions[a.textureID]?.date || 0;
-					const bContrib = this.lastContributions[b.textureID]?.date || 0;
+					const aContrib = a.contribution?.date || 0;
+					const bContrib = b.contribution?.date || 0;
 					return bContrib - aContrib;
 				},
 			};
@@ -146,20 +141,8 @@ export default {
 		useSmallShare() {
 			return this.shownColumns > 8;
 		},
-		lastContributions() {
-			return this.isMojang ? undefined : this.loadedContributions[this.pack];
-		},
 	},
 	created() {
-		// cache once for all packs
-		axios.get(`${this.$root.apiURL}/contributions/current`).then((res) => {
-			this.loadedContributions = res.data.reduce((acc, cur) => {
-				acc[cur.pack] ||= [];
-				acc[cur.pack][cur.texture] = cur;
-				return acc;
-			}, {});
-		});
-
 		// start off with more results than page increment for tall monitors
 		this.displayedResults = this.pageLength * 3;
 	},
